@@ -1,0 +1,22 @@
+node_modules/
+runs/
+.env
+.DS_Store
+*.log
+*.blend1
+*.moving.json
+my-bot.cjs
+
+# Local tools, build caches and archives
+.env.*
+*.zip
+*.7z
+*.blend
+*.tmp
+*.bak
+.vscode/
+.idea/
+Thumbs.db
+_work/
+releases/
+coverage/

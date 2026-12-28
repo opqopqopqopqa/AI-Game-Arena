@@ -1,0 +1,26 @@
+# AI Game Arena · AI 游戏竞技场
+
+[English](README_en.md)
+
+同一套规则，八种解法。这里收录 AI 编程比赛中的游戏、选手程序和成绩。下载后可以自己玩，也可以交给编程助手写一份策略，和参赛 AI 比一比。
+
+## [AI 搬家大作战](moving/README.md)
+
+两名员工，一辆卡车，每关五分钟。把家具完整搬进车厢，松手，等它放稳。双人床怎么下楼？异形展品怎么过窄门？到了灯塔，从四楼往下扔会不会更快？
+
+[![四关真人试玩与 AI 挑战](moving/docs/lobby.jpg)](moving/README.md)
+
+### 开始试玩
+
+1. 在仓库首页点击 **Code → Download ZIP**，解压全部文件。
+2. 进入 **moving** 文件夹，使用桌面版 Chrome 或 Edge 打开 **index.html**。无需安装依赖。
+3. 选择「真人试玩」和关卡。想和 AI 组队，取消其中一个「真人控制」勾选，再选择搭档。按 7 / 8 体验两名员工的第一人称视角。
+
+| 想做什么 | 入口 |
+|---|---|
+| 查看按键、设置种子、观看回放 | [游戏说明](moving/README.md#直接试玩) |
+| 让自己的 AI 上场 | [给 AI 的提示词](moving/README.md#想让自己的-ai-参赛) · [完整任务书](moving/docs/CHALLENGE.md) |
+| 研究选手的做法 | [八份参赛程序](moving/bots/README.md) · [策略分析](moving/analysis/README.md) |
+| 核对排名 | [十轮成绩](moving/README.md#十轮成绩) · [计分说明](moving/tournament/README.md) |
+
+[许可](moving/LICENSE) · [美术与第三方组件署名](moving/CREDITS.md)

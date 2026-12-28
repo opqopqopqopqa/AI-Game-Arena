@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 搬家大作战 · 搬家公司</title>
+<link rel="stylesheet" href="viewer/lobby.css">
+</head><body>
+<div id="lobby">
+<header><div class="wrap nav"><b><svg viewBox="0 0 44 46" width="34" aria-hidden="true"><path d="M3 12 22 2 41 12V34L22 44 3 34Z" fill="#ffbb54"/><path d="M3 12 22 22 41 12 22 2Z" fill="#ffe7ad"/><path d="M3 12 22 22 41 12M22 22V44" fill="none" stroke="#163e3b" stroke-width="3"/><path d="M11 7 30 17V27L35 24V15L16 5" fill="#fff"/></svg> AI 搬家大作战</b><span>四关挑战　/　v1.5.1</span><button id="about">操作说明　?</button></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow">MOVING ARENA　/　搬家调度室</div>
+<h1>今天，谁来搬家？</h1>
+<p>两名员工，一辆卡车。五分钟内把货搬进车厢，松手、放稳，收入到账。</p></div>
+<div id="mascots"></div></div>
+<nav id="modes"><button data-mode="human">真人试玩</button><button data-mode="ai">看 AI 搬家</button><button data-mode="replay">打开回放</button><button data-mode="board">排行榜</button></nav>
+<section id="settings">
+<div id="aiGuide" hidden><b>选关卡和选手，点「开始模拟」。</b>第一次玩可直接用默认设置。模拟结束后，点「看回放」就能看 AI 搬家。 <button id="showTask">让我的 AI 参赛 · 复制提示词</button></div><div class="heading"><h2>选择关卡</h2><button id="all" hidden>四关都跑</button></div>
+<div id="maps"></div>
+<div id="bottom">
+<article class="box"><h2>比赛种子</h2>
+<p>真人和 AI 选同一关、同一种子，就能挑战同一份货单。</p>
+<div class="row"><input id="seed" type="text" inputmode="numeric" maxlength="10" value="2026" aria-label="比赛种子"><button id="roll">随机换一批</button></div>
+<div class="row presets"><button data-seed="0">原版布局</button><button data-seed="2026">2026</button><button data-seed="2027">2027</button><button data-seed="2028">2028</button></div>
+<small id="range" role="status"></small></article>
+<article class="box" id="human"><h2>派出两名员工</h2>
+<div class="team"><div class="seat" id="seat1"><img id="a1" alt=""><div class="chooseSeat"><label for="p1" id="who1">一号员工</label><select id="p1"></select><label class="isHuman"><input id="h1" type="checkbox" checked>真人控制</label></div></div><div class="seat" id="seat2"><img id="a2" alt=""><div class="chooseSeat"><label for="p2" id="who2">二号员工</label><select id="p2"></select><label class="isHuman"><input id="h2" type="checkbox" checked>真人控制</label></div></div></div><p id="pairInfo" aria-live="polite"></p>
+<label class="alias">上榜队名<input id="nickname" maxlength="18" placeholder="选填，默认按队伍组合记录" autocomplete="off"></label>
+<button class="go" id="start">开始搬家　→</button></article>
+<article class="box" id="ai" hidden>
+<div id="picktype"><button id="built" class="active">选内置 AI</button><button id="own">导入自己的 AI</button></div>
+<div id="builtin"><div id="roster" aria-label="内置选手"></div>
+<button id="demo">用新手示例试跑</button></div>
+<div id="custom" hidden>
+<p>选择一个 <b>.cjs</b> 文件。它写着两名员工每一步该怎么走、何时抓取、何时松手。文件名随意，无需改名。</p>
+<div class="uploadrow"><button id="choose">选择本地程序</button><span id="filename">还没选文件</span></div>
+<label class="alias">上榜名称<input id="botname" maxlength="24" placeholder="选填，默认使用程序文件名" autocomplete="off"></label>
+<input type="file" id="sourcefile" accept=".cjs" hidden>
+<p class="smalltip">只运行你信任的程序，文件留在浏览器里。<a href="workspace/starter.cjs" download="my-bot.cjs">下载能跑的示例</a> · <a href="docs/CHALLENGE.md" download>给编程 AI 的任务书</a></p>
+</div>
+<div class="runrow"><label for="duration">每关时长</label><select id="duration"><option value="30">30 秒试跑</option><option value="300">5 分钟完整一局</option></select></div>
+<button class="go" id="runAI"></button>
+<div id="aiError" role="alert"></div>
+</article>
+</div>
+<section class="box" id="lastRun" hidden><div class="heading"><h2 id="summary"></h2><button id="showResults">查看本次结果</button></div></section>
+</section>
+<article id="replay" hidden class="box"><h2>回看自己的搬家过程</h2><p>这里用来重看已保存的比赛。还没有回放？先到「看 AI 搬家」选一位选手跑一局。</p>
+<label for="file" id="drop"><strong>拖入 .moving.json 或点击选择文件</strong><span>支持暂停、变速、前后单步和时间定位</span></label>
+<button id="tryAI">去选 AI →</button><input type="file" id="file" accept=".json" hidden><p id="msg" role="alert"></p></article>
+<section id="board" hidden>
+<div class="heading"><div><div class="eyebrow">MOVING ARENA　/　收入榜</div><h1>搬家排行榜</h1></div>
+<div id="boardType"><button id="publicBoard">十轮赛事</button><button id="myBoard">本机练习</button></div></div>
+<div class="boardPanel">
+<div class="filters"><label id="matchFilter">赛事场次<select id="eventRound"><option value="0">十轮平均</option></select></label>
+<label id="seedFilter" hidden>种子<select id="boardSeed"></select></label>
+<label id="timeFilter" hidden>每关时长<select id="boardTime"></select></label>
+<label>排名依据<select id="sortScore"><option value="4">四关总分</option><option value="0">庭院家庭房</option><option value="1">奇形怪状博物馆</option><option value="2">海滨螺旋灯塔</option><option value="3">冰雪大世界</option></select></label>
+<button id="addScores" hidden>导入成绩</button><input id="scoreFiles" type="file" hidden multiple accept=".json">
+</div>
+<p id="boardNote"></p><div class="boardScroll"><table id="scores"><thead><tr><th>名次</th><th>选手 / 队伍</th><th>庭院家庭房</th><th>奇形怪状博物馆</th><th>海滨螺旋灯塔</th><th>冰雪大世界</th><th>四关总分</th></tr></thead><tbody id="rankRows"></tbody></table></div>
+<div id="boardEmpty" hidden><b>这组条件还没有成绩</b><p>真人或人机组队玩完一关，或者让 AI 模拟一关，就会自动上榜。</p><button id="toHuman">真人试玩</button> <button id="toAI">看 AI 搬家</button></div>
+<p id="boardDetail"></p><p id="boardFeedback" role="status"></p></div>
+</section>
+<footer><span>本地练习　·　成绩不计入十轮赛事榜</span><a href="results/leaderboard.csv">十轮成绩表 ↓</a></footer>
+</main></div>
+<dialog id="botTask" aria-labelledby="botTitle">
+<div class="heading"><h2 id="botTitle">让自己的 AI 参赛</h2><button id="closeTask">关闭 ×</button></div>
+<p><b>1　打开项目。</b>下载并完整解压项目，用编程助手打开包含 index.html 的文件夹。</p>
+<p><b>2　把这段话发给助手。</b>它会根据任务书编写两名员工共用的策略文件。</p>
+<textarea readonly id="taskPrompt" aria-label="给编程助手的提示词" rows="6">请先阅读项目里的 docs/CHALLENGE.md，按任务书为《AI 搬家大作战》编写一份能同时控制两名员工、适应四关不同布局的策略。请直接在 index.html 同级目录生成 my-bot.cjs。先短测，再测完整四关，根据报告改进策略。最后告诉我文件位置、实测成绩、还有哪些问题，以及怎样在大厅里看回放。无法运行的测试请明确标注。</textarea>
+<button id="copyTask">复制提示词</button>　<a href="docs/CHALLENGE.md" download>下载完整任务书</a>
+<div id="taskNotice" role="status"></div>
+<p><b>3　回来试跑。</b>选择助手生成的 my-bot.cjs，先试跑 30 秒，再点「看回放」。想看总分，选「四关都跑」和「5 分钟完整一局」。</p>
+<button id="toImport">去导入自己的 AI →</button>
+</dialog>
+<dialog id="guide"><button id="close">关闭 ×</button><h2>操作说明</h2>
+<p><b>看 AI 搬家</b>　选地图和内置选手，点「开始模拟」。先试跑 30 秒，结果出来后点「看回放」。这里的时长是游戏内时间。想请编程助手写策略，点「让我的 AI 参赛 · 复制提示词」。</p>
+<p><b>打开回放</b>　重看电脑上保存的 .moving.json。自己的 .cjs 策略文件请在「看 AI 搬家」里导入。</p><h2>真人试玩</h2><p>勾选「真人控制」用键盘操作。取消勾选，由对应选手的程序接管该员工。混合模式按真人自己的移动键开始，镜头跟随真人。两人都交给 AI 时，按空格开局。AI 按自己的策略决定是否帮忙，F 呼叫合抬只在双真人模式生效。</p>
+<p>左键拖动旋转镜头，右键平移，滚轮缩放。面向货物靠近后按抓放键。</p>
+<table><thead><tr><th>动作</th><th>一号</th><th>二号</th></tr></thead><tbody>
+<tr><td>移动</td><td>W A S D</td><td>方向键</td></tr><tr><td>抓取 / 放下</td><td>空格</td><td>回车</td></tr>
+<tr><td>转向</td><td>Q / E</td><td>逗号 / 句号</td></tr><tr><td>跳跃</td><td>K</td><td>M</td></tr><tr><td>按住蓄力，松开投掷</td><td>J</td><td>右 Shift</td></tr><tr><td>锁定朝向</td><td>左 Shift</td><td>/</td></tr></tbody></table>
+<p>F 呼叫合抬　·　V 货单　·　P 暂停　·　R 重开</p><p>试玩和回放都能用 7 / 8 切到一号或二号的第一人称，C 全景，F1 跟随。第一人称下左键拖动看四周，双击回正。当前真人的移动方向随镜头转，另一人保持原方向。</p><p>按 H 隐藏或恢复界面，精简模式保留剩余时间、已搬价值和恢复按钮。</p><p>数字种子为 0 至 4294967295 的整数，0 为原版布局。练习时切关或换种子将重新开局。</p></dialog>
+<div id="arena" hidden><div id="bar"><button id="back">← 大厅</button><b id="label"></b><span id="keys">按移动键开始　·　P 暂停　·　V 货单</span>
+<div id="tools" hidden><button id="prev" title="退一步">−1</button><button id="toggle">播放</button><button id="next" title="进一步">+1</button><input type="range" min="0" id="seek" value="0" aria-label="回放进度"><span id="time" title="分 / 秒 / 物理步，每秒 60 步"></span><select id="speed" aria-label="速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select><b id="actual"></b></div>
+</div><iframe title="四关搬家游戏" id="game" allow="fullscreen"></iframe></div>
+<dialog id="progress">
+<div class="eyebrow">MOVING ARENA　/　AI 练习</div>
+<h2 id="task"></h2><p id="status" role="status"></p>
+<progress max="1" id="meter" value="0"></progress>
+<div id="games"></div><p id="keep">开始下一次模拟或刷新页面会清空本次结果。想下次再看，请先保存回放。</p>
+<button id="resultBoard" hidden>查看排行榜</button> <button id="cancel">停止模拟</button>
+</dialog>
+<script src="viewer/lobby.js"></script>
+<script src="viewer/event-scores.js"></script><script src="viewer/leaderboard.js"></script><script src="viewer/practice.js"></script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 搬家大作战 · 正式赛四关</title><style>body{background:#163f40;color:white}</style><body><script>(async function launch(css){
+ const id=location.hash.slice(1)||'01'
+ const first=!/^(0[234]s?|duo)$/.test(id)
+ const part=first?'courtyard':'museum-coast-ice'
+ const notice=document.createElement('p')
+ notice.textContent='正在加载场景…'
+ notice.style.cssText='font:16px system-ui;text-align:center;margin-top:32vh'
+ document.body.append(notice)
+ const loader=document.createElement('script')
+ loader.src='viewer/'+part+'.scene.js'
+ try{
+  await new Promise((resolve,reject)=>{
+   loader.onload=resolve;loader.onerror=reject;document.head.append(loader)
+  })
+  if(!window.movingScene)throw Error('Empty scene')
+ }catch{
+  notice.textContent='场景没有载入。请完整解压项目，并保留 viewer 文件夹，再打开 index.html。'
+  return
+ }
+ const selected=window.movingScene
+ delete window.movingScene
+ loader.remove()
+ const style=document.createElement('style')
+ style.textContent=selected.style+css
+ document.head.append(style)
+ document.body.innerHTML=selected.body
+ const buttons=document.querySelectorAll('[data-stage]')
+ const index=first?1:id==='duo'?3:Number(id[1])
+ if(parent!==window)parent.postMessage({type:'scene',level:index,seed:Number(new URLSearchParams(location.search).get('seed')||2026)},'*')
+ const active=buttons[index-1]
+ active.classList.add('on')
+ active.setAttribute('aria-current','page')
+ active.disabled=true
+ if(first){
+ document.title='庭院家庭房 · AI 搬家大作战'
+ window.addEventListener('hashchange',()=>location.reload())
+ for(const el of buttons)el.onclick=()=>{location.hash='0'+el.dataset.stage}
+ }
+ try{
+ const compressed=Uint8Array.fromBase64?Uint8Array.fromBase64(selected.code):Uint8Array.from(atob(selected.code),c=>c.charCodeAt(0))
+ const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const script=document.createElement('script')
+ script.textContent=await new Response(stream).text()
+ document.body.append(script)
+ script.remove()
+ }catch(err){document.getElementById('load').textContent='未能载入关卡，请使用新版 Chrome 或 Edge 打开。'+err.message}
+})("\n.left,.right{max-height:calc(100vh - 166px);overflow:auto;scrollbar-width:thin;scrollbar-color:#719e9a transparent}\n.left .card{flex-shrink:0}\n.left h3 span{font-size:10px;color:#abdad5}\n#stages{display:grid;gap:4px}\n#stages button{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:13px;padding:8px 9px;text-align:left}\n#stages button b{font:700 12px monospace;color:#a7d7ca}\n#stages button.on,#stages button.on b{color:#163c3b;background:#ffd16b}\n#stages button:disabled{cursor:default}\n@media(max-height:850px),(max-width:1130px){#stages button{font-size:12px;padding:6px;gap:6px}.left{gap:8px}.left .card{padding:10px}.left h3{margin-bottom:6px}.left{max-height:calc(100vh - 151px)}}\n@media(max-height:720px){.left,.right{top:70px;max-height:calc(100vh - 125px)}}\n")</script></body></html>

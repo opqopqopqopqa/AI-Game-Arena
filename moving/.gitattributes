@@ -1,0 +1,16 @@
+* text=auto eol=lf
+bots/*/bot.cjs -text
+workspace/**/*.cjs -text
+workspace/*.cjs -text
+*.glb binary
+*.gz binary
+*.png binary
+*.jpg binary
+
+# Generated outputs are rebuilt from the checked-in readable sources.
+viewer/*.scene.js linguist-generated=true -diff
+viewer/*.bundle.js linguist-generated=true -diff
+viewer/event-scores.js linguist-generated=true
+workspace/engine.cjs linguist-generated=true -diff
+play.html linguist-generated=true
+*.csv -text

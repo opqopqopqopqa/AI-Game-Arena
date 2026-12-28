@@ -1,0 +1,20 @@
+{
+  "name": "moving-arena",
+  "version": "1.5.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node engine/build.cjs && node engine/browser.cjs && node engine/build-practice.cjs && node tournament/score.cjs --export",
+    "check": "node engine/build.cjs --check && node verify.cjs",
+    "challenge": "node challenge.cjs",
+    "test": "node verify.cjs"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-deterministic-compat": "0.17.3",
+    "esbuild": "0.24.2",
+    "three": "0.170.0"
+  },
+  "description": "Four-level offline moving game with local AI co-op, a replay viewer and eight competition submissions."
+}

@@ -1,0 +1,38 @@
+/* Match and playback share the same uncluttered viewport. */
+#play.match #testStage{inset:0}
+#play.match .left,#play.match .right,#play.match .foot,#play.match .brand,
+#play.match #showPool,#play.match .stats span:has(#falls),#play.match.film #lensBar,
+#play.match #prompt:empty,#play.match.watching #guideBtn{display:none!important}
+#play.match>header{inset:14px 16px auto;width:auto;height:auto;padding:0;z-index:4}
+#play.match .stats,#play.match .actions,#lensBar{display:flex;align-items:center;gap:3px;background:#103c38f2;color:#e7f3e9;padding:5px;border:1px solid #ebfff32e;border-radius:14px;box-shadow:0 3px 14px #00272124}
+#play.match .stats{padding:8px 15px;gap:16px;white-space:nowrap}
+#play.match .stats b{font-size:16px}
+#play.match .stats #timeLeft{font-size:19px;min-width:64px}
+#play.match .actions button,#lensBar button{background:transparent;color:#f2fcf8;padding:8px 11px;border-radius:9px;font:600 13px "Microsoft YaHei",sans-serif;box-shadow:none;white-space:nowrap}
+#play.match .actions button:hover,#lensBar button:hover{background:#ffffff22}
+#lensBar{position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);max-width:98vw}
+#lensBar button.on{background:#ffce68;color:#173d35}
+#lensBar kbd{font:600 11px monospace;color:inherit;opacity:.77;box-shadow:none;border:1px solid #a4c3b577;background:transparent;border-radius:4px;padding:1px 4px;margin-left:3px}
+#lensBar .on kbd{border-color:#173d3555}
+#lensBar #clean{margin:0 0 0 3px;width:auto;border-left:1px solid #ffffff38;border-radius:0 9px 9px 0}
+#play.match #prompt{bottom:77px;max-width:93%;white-space:normal;text-align:center;font-size:13px}
+#play.match.inside #testStage{background:linear-gradient(#7ebada,#f3eed5 60%,#91b999)}
+#play.match.inside #testStage canvas{cursor:grab}
+#play.match.inside #testStage canvas:active{cursor:grabbing}
+#play.match.inside .pin,#play.match.inside .place,#play.match.inside .wearMark{display:none}
+#play.match.inside:not(.film) #testStage:after{content:"";position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:50%;background:#ffffffd9;box-shadow:0 0 0 1px #153e3888;transform:translate(-50%,-50%);pointer-events:none}
+#play.match.film>header{display:none}
+#play.match #screenCover:not([hidden]){z-index:9}
+@media(max-width:810px){
+ #play.match>header{left:6px;right:6px;top:7px}
+ #play.match .stats{gap:7px;padding:7px 10px}
+ #play.match .stats span:has(#damage),#lensBar kbd{display:none}
+ #play.match .actions button,#lensBar button{padding:7px;font-size:12px}
+}
+@media(max-width:550px){
+ #play.match .stats span:has(#delivered),#play.match .actions #retryTest{display:none}
+ #play.match .stats #timeLeft{font-size:15px;min-width:48px}
+ #play.match .stats b{font-size:14px}
+ #lensBar{bottom:8px;gap:0;padding:3px}
+ #lensBar button{font-size:11px;padding:7px 5px}
+}
