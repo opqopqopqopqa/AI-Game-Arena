@@ -6,6 +6,10 @@
 
 ## [AI 搬家大作战](moving/README.md)
 
+**[下载正赛版 ZIP](https://github.com/opqopqopqopqa/AI-Game-Arena/archive/refs/heads/main.zip)** · [八份开赛提示词与建场步骤](moving/docs/CHALLENGE.md)
+
+复现正赛请使用上方下载包。主办方为每个席位单独建场，只给选手打开生成的「选手工作区」。旧版 Release 中的 `moving-v1.5.1-play.zip` 缺少正赛计时与收卷工具。
+
 两名员工，一辆卡车，每关五分钟。把家具完整搬进车厢，松手，等它放稳。双人床怎么下楼？异形展品怎么过窄门？到了灯塔，从四楼往下扔会不会更快？
 
 [![四关真人试玩与正赛复现](moving/docs/lobby.jpg)](moving/README.md)
