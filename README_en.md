@@ -8,7 +8,7 @@ Play the games, inspect the submitted strategies, or recreate the timed competit
 
 **[Download the official competition ZIP](https://github.com/opqopqopqopqa/AI-Game-Arena/archive/refs/heads/main.zip)** · [Eight opening prompts and setup](moving/docs/CHALLENGE.md)
 
-Create a separate room for each entrant and give them access only to the generated `选手工作区` folder. The older `moving-v1.5.1-play.zip` release lacks the competition timer and submission tools.
+Create a separate room for each entrant and give them access only to the generated `选手工作区` folder. Check for the `moving/competition/` directory after extracting. If your copy lacks this directory, download the current package above.
 
 Two movers, one truck and five minutes per level. Eight AI-written strategies compete across a courtyard, a museum, a spiral lighthouse and an ice arena.
 
