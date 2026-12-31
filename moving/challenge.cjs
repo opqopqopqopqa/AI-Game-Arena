@@ -9,7 +9,7 @@ function main(){
    seconds:{type:'string',default:'300'},bot:{type:'string',default:'starter'},
    help:{type:'boolean'}
  }})
- if(o.help)return console.log('node challenge.cjs --seed 2026 --level all --seconds 300 --bot starter\n--bot starter | 01 … 08 | ./my-bot.cjs\n--level all | 1 … 4   --seconds 1 … 300   --seed 0 … 4294967295')
+ if(o.help)return console.log('node challenge.cjs --seed 2026 --level all --seconds 300 --bot starter\n--bot starter | 01 … 08 | ./bot.cjs\n--level all | 1 … 4   --seconds 1 … 300   --seed 0 … 4294967295')
  if(!/^\d{1,10}$/.test(o.seed)||Number(o.seed)>4294967295)throw Error('种子必须为 0 至 4294967295 的整数')
  if(!/^(all|[1-4])$/.test(o.level))throw Error('关卡应为 1 至 4 或 all')
  if(!/^\d{1,3}$/.test(o.seconds)||+o.seconds<1||+o.seconds>300)throw Error('时长必须为 1 至 300 整秒')

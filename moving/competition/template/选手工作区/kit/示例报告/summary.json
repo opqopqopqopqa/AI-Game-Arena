@@ -1,0 +1,116 @@
+{
+  "engine": "博物馆调整版 cargo-8",
+  "api": "1.0",
+  "tool": "1.5.1",
+  "started": "2026-12-24T17:32:06.028Z",
+  "params": {
+    "levels": [
+      3
+    ],
+    "seeds": [
+      2026
+    ],
+    "jobs": 1,
+    "ticks": 1800,
+    "mode": "ai",
+    "diagnostics": true,
+    "collisionLog": false,
+    "states": false,
+    "statesEvery": 0,
+    "fromTick": 0,
+    "toTick": 1800,
+    "range": false,
+    "progress": true,
+    "debugLog": false,
+    "otherBatchesAtStart": {
+      "batches": 0,
+      "slots": 0
+    }
+  },
+  "program": "bot.example.cjs",
+  "machine": {
+    "node": "v22.23.5"
+  },
+  "results": [
+    {
+      "level": 3,
+      "seed": 2026,
+      "status": "short",
+      "stopReason": "shortTest",
+      "remainingCargo": 49,
+      "summaryPath": "2026/level3",
+      "program": "bot.example.cjs",
+      "sha256": "8eda21a650147d9992013bef83e2be0d340cbdfdde111badb962cdf7065e04fe",
+      "score": 0,
+      "fullScore": 73090,
+      "ticks": 1800,
+      "gameSec": 30,
+      "wallSec": 4.495,
+      "speedup": 6.674,
+      "anomalyCount": 3,
+      "mechanics": {
+        "jumps": 0,
+        "springs": 0,
+        "throws": 0,
+        "equips": 0,
+        "sharedHold": {
+          "episodes": 0,
+          "ticks": 0,
+          "seconds": 0
+        },
+        "teamLift": {
+          "episodes": 0,
+          "ticks": 0,
+          "seconds": 0
+        },
+        "teamDrag": {
+          "episodes": 0,
+          "ticks": 0,
+          "seconds": 0
+        },
+        "byPlayer": {
+          "P1": {
+            "floorTicks": {
+              "1": 1800
+            },
+            "connectionTicks": 0,
+            "airborneTicks": 0,
+            "otherTicks": 0
+          },
+          "P2": {
+            "floorTicks": {
+              "1": 1800
+            },
+            "connectionTicks": 0,
+            "airborneTicks": 0,
+            "otherTicks": 0
+          }
+        },
+        "byMinute": [
+          {
+            "startTick": 0,
+            "endTick": 1800,
+            "points": 0,
+            "total": 0
+          }
+        ],
+        "scorelessTailSec": 30
+      },
+      "error": null
+    }
+  ],
+  "bySeed": [
+    {
+      "seed": 2026,
+      "missing": [
+        1,
+        2,
+        4
+      ],
+      "failed": [],
+      "complete": false,
+      "total": null
+    }
+  ],
+  "batchSec": 4.528
+}

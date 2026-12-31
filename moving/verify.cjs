@@ -8,6 +8,20 @@ const read=name=>bytes(name).toString('utf8')
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const engine=bytes('workspace/engine.cjs')
 assert.equal(sha(engine),'dc337d73a31948f47bcc142c8d1a63b4e3e84dc577407ad248f55f735127fbc0')
+const kit=require('./competition/create-room.cjs').checkedFiles()
+const seatRoot='template/选手工作区/'
+assert.deepEqual(kit.get(seatRoot+'kit/engine.cjs'),engine)
+assert.deepEqual(kit.get(seatRoot+'bot.cjs'),kit.get(seatRoot+'kit/bot.example.cjs'))
+assert.equal(sha(kit.get(seatRoot+'参赛须知.md')),'cb8186f43b39fe454c1fd41693d1dc1d40b9c2a1806af22d0b879ddb88479972')
+assert.equal(sha(kit.get(seatRoot+'本场任务.md')),'c3192b312fb95ebc032a14ef0866cbbb3daa7cf199f4f6102fba60e51e2f531b')
+assert.equal([...kit.keys()].filter(name=>name.startsWith('template/')).length,40)
+for(let i=1;i<=8;i++){
+ const id='0'+i, file='prompts/'+id+'.txt', prompt=kit.get(file).toString('utf8')
+ assert(prompt.includes('你的参赛身份是 '+id+' 号选手'))
+ assert(prompt.includes(i===5?'./runtime/node.exe runtime/enter.cjs':'node "{{START_CJS}}"'))
+ assert(read('docs/CHALLENGE.md').includes('../competition/'+file))
+}
+console.log('OK  original event documents / 8 start prompts / timer & submission kit')
 const payload=(f,key)=>{
  const src=read(f).trim(),marker='window.'+key+'='
  const start=src.indexOf(marker)

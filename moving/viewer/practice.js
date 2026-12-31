@@ -168,17 +168,24 @@
 })()
 
 ;(()=>{
- const dialog=$('botTask'), prompt=$('taskPrompt'), notice=$('taskNotice')
- $('showTask').onclick=()=>{notice.textContent='';dialog.showModal()}
+ const dialog=$('botTask'), command=$('taskPrompt'), notice=$('taskNotice'), seat=$('taskSeat')
+ function selectSeat(){
+   command.value='node competition/create-room.cjs '+seat.value
+   $('promptLink').href='competition/prompts/'+seat.value+'.txt'
+   notice.textContent=''
+ }
+ seat.onchange=selectSeat
+ $('showTask').onclick=()=>{selectSeat();dialog.showModal()}
  $('closeTask').onclick=()=>dialog.close()
- $('toImport').onclick=()=>{dialog.close();$('own').click();$('choose').focus()}
  $('copyTask').onclick=async()=>{
+   const value=command.value
    try{
-     await navigator.clipboard.writeText(prompt.value)
-     notice.textContent='已复制，粘贴到编程助手的对话框即可。'
+     await navigator.clipboard.writeText(value)
+     if(value===command.value)notice.textContent='已复制 '+seat.value+' 号建场命令。请由主办方在 moving 目录运行。'
    }catch{
-     prompt.focus();prompt.select()
-     notice.textContent='已选中提示词，请按 Ctrl+C 或 ⌘C 复制。'
+     if(value!==command.value)return
+     command.focus();command.select()
+     notice.textContent='已选中建场命令，请按 Ctrl+C 复制。'
    }
  }
 })()

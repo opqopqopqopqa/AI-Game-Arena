@@ -2,13 +2,13 @@
 
 [English](README_en.md)
 
-同一套规则，八种解法。这里收录 AI 编程比赛中的游戏、选手程序和成绩。下载后可以自己玩，也可以交给编程助手写一份策略，和参赛 AI 比一比。
+同一套规则，八种解法。这里收录 AI 编程比赛中的游戏、选手程序和成绩。可以自己玩，也可以按原赛制为八个席位分别建立独立的计时工作区。
 
 ## [AI 搬家大作战](moving/README.md)
 
 两名员工，一辆卡车，每关五分钟。把家具完整搬进车厢，松手，等它放稳。双人床怎么下楼？异形展品怎么过窄门？到了灯塔，从四楼往下扔会不会更快？
 
-[![四关真人试玩与 AI 挑战](moving/docs/lobby.jpg)](moving/README.md)
+[![四关真人试玩与正赛复现](moving/docs/lobby.jpg)](moving/README.md)
 
 ### 开始试玩
 
@@ -19,7 +19,7 @@
 | 想做什么 | 入口 |
 |---|---|
 | 查看按键、设置种子、观看回放 | [游戏说明](moving/README.md#直接试玩) |
-| 让自己的 AI 上场 | [给 AI 的提示词](moving/README.md#想让自己的-ai-参赛) · [完整任务书](moving/docs/CHALLENGE.md) |
+| 复现正赛 | [八份开赛提示词与建场步骤](moving/docs/CHALLENGE.md) · [参赛须知](moving/competition/template/选手工作区/参赛须知.md) · [本场任务](moving/competition/template/选手工作区/本场任务.md) |
 | 研究选手的做法 | [八份参赛程序](moving/bots/README.md) · [策略分析](moving/analysis/README.md) |
 | 核对排名 | [十轮成绩](moving/README.md#十轮成绩) · [计分说明](moving/tournament/README.md) |
 

@@ -5,7 +5,10 @@ runs/
 *.log
 *.blend1
 *.moving.json
-my-bot.cjs
+competition/template/计时与收卷/本场记录/
+competition/template/计时与收卷/最终提交/
+competition/template/选手工作区/时间提醒.txt
+competition/template/选手工作区/work/
 
 # Local tools, build caches and archives
 .env.*

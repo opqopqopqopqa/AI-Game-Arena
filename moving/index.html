@@ -13,7 +13,7 @@
 <div id="mascots"></div></div>
 <nav id="modes"><button data-mode="human">真人试玩</button><button data-mode="ai">看 AI 搬家</button><button data-mode="replay">打开回放</button><button data-mode="board">排行榜</button></nav>
 <section id="settings">
-<div id="aiGuide" hidden><b>选关卡和选手，点「开始模拟」。</b>第一次玩可直接用默认设置。模拟结束后，点「看回放」就能看 AI 搬家。 <button id="showTask">让我的 AI 参赛 · 复制提示词</button></div><div class="heading"><h2>选择关卡</h2><button id="all" hidden>四关都跑</button></div>
+<div id="aiGuide" hidden><b>选关卡和选手，点「开始模拟」。</b>第一次玩可直接用默认设置。模拟结束后，点「看回放」就能看 AI 搬家。 <button id="showTask">正赛开赛提示词</button></div><div class="heading"><h2>选择关卡</h2><button id="all" hidden>四关都跑</button></div>
 <div id="maps"></div>
 <div id="bottom">
 <article class="box"><h2>比赛种子</h2>
@@ -26,7 +26,7 @@
 <label class="alias">上榜队名<input id="nickname" maxlength="18" placeholder="选填，默认按队伍组合记录" autocomplete="off"></label>
 <button class="go" id="start">开始搬家　→</button></article>
 <article class="box" id="ai" hidden>
-<div id="picktype"><button id="built" class="active">选内置 AI</button><button id="own">导入自己的 AI</button></div>
+<div id="picktype"><button id="built" class="active">选内置 AI</button><button id="own">导入本地程序</button></div>
 <div id="builtin"><div id="roster" aria-label="内置选手"></div>
 <button id="demo">用新手示例试跑</button></div>
 <div id="custom" hidden>
@@ -34,7 +34,7 @@
 <div class="uploadrow"><button id="choose">选择本地程序</button><span id="filename">还没选文件</span></div>
 <label class="alias">上榜名称<input id="botname" maxlength="24" placeholder="选填，默认使用程序文件名" autocomplete="off"></label>
 <input type="file" id="sourcefile" accept=".cjs" hidden>
-<p class="smalltip">只运行你信任的程序，文件留在浏览器里。<a href="workspace/starter.cjs" download="my-bot.cjs">下载能跑的示例</a> · <a href="docs/CHALLENGE.md" download>给编程 AI 的任务书</a></p>
+<p class="smalltip">只运行可信程序。此处仅用于本机模拟和回放，交卷由正赛计时器处理。</p>
 </div>
 <div class="runrow"><label for="duration">每关时长</label><select id="duration"><option value="30">30 秒试跑</option><option value="300">5 分钟完整一局</option></select></div>
 <button class="go" id="runAI"></button>
@@ -63,17 +63,24 @@
 <footer><span>本地练习　·　成绩不计入十轮赛事榜</span><a href="results/leaderboard.csv">十轮成绩表 ↓</a></footer>
 </main></div>
 <dialog id="botTask" aria-labelledby="botTitle">
-<div class="heading"><h2 id="botTitle">让自己的 AI 参赛</h2><button id="closeTask">关闭 ×</button></div>
-<p><b>1　打开项目。</b>下载并完整解压项目，用编程助手打开包含 index.html 的文件夹。</p>
-<p><b>2　把这段话发给助手。</b>它会根据任务书编写两名员工共用的策略文件。</p>
-<textarea readonly id="taskPrompt" aria-label="给编程助手的提示词" rows="6">请先阅读项目里的 docs/CHALLENGE.md，按任务书为《AI 搬家大作战》编写一份能同时控制两名员工、适应四关不同布局的策略。请直接在 index.html 同级目录生成 my-bot.cjs。先短测，再测完整四关，根据报告改进策略。最后告诉我文件位置、实测成绩、还有哪些问题，以及怎样在大厅里看回放。无法运行的测试请明确标注。</textarea>
-<button id="copyTask">复制提示词</button>　<a href="docs/CHALLENGE.md" download>下载完整任务书</a>
+<div class="heading"><h2 id="botTitle">正赛开赛提示词</h2><button id="closeTask">关闭 ×</button></div>
+<p>主办方在 Windows 上创建独立赛场。阅读和调试计入比赛时间，第 120 分钟开放交卷，第 150 分钟自动收卷。</p>
+<label for="taskSeat"><b>选择席位</b></label>
+<select id="taskSeat">
+<option value="01">01　GPT Astra</option><option value="02">02　GPT Sol</option>
+<option value="03">03　DeepSeek</option><option value="04">04　Kimi</option>
+<option value="05">05　Claude Opus</option><option value="06">06　Gemini Neon</option>
+<option value="07">07　豆包</option><option value="08">08　MiniMax</option>
+</select>　<a id="promptLink" href="competition/prompts/01.txt" target="_blank" rel="noopener">预览开赛原文 ↗</a>
+<p><b>1　创建赛场。</b>在解压后的 moving 目录运行。需 Node.js 22.13+，建场不会启动计时。</p>
+<input type="text" readonly id="taskPrompt" aria-label="主办方建场命令">
+<button id="copyTask">复制建场命令</button>
 <div id="taskNotice" role="status"></div>
-<p><b>3　回来试跑。</b>选择助手生成的 my-bot.cjs，先试跑 30 秒，再点「看回放」。想看总分，选「四关都跑」和「5 分钟完整一局」。</p>
-<button id="toImport">去导入自己的 AI →</button>
+<p><b>2　发送开赛提示词。</b>给选手单独打开新建的「选手工作区」。在全新对话中发送同一场次生成的「开赛提示词.txt」全文。请勿让选手打开仓库或阅读赛务资料。</p>
+<a href="docs/CHALLENGE.md" target="_blank" rel="noopener">主办方说明</a>　<a href="competition/template/选手工作区/参赛须知.md" target="_blank" rel="noopener">参赛须知</a>　<a href="competition/template/选手工作区/本场任务.md" target="_blank" rel="noopener">本场任务</a>
 </dialog>
 <dialog id="guide"><button id="close">关闭 ×</button><h2>操作说明</h2>
-<p><b>看 AI 搬家</b>　选地图和内置选手，点「开始模拟」。先试跑 30 秒，结果出来后点「看回放」。这里的时长是游戏内时间。想请编程助手写策略，点「让我的 AI 参赛 · 复制提示词」。</p>
+<p><b>看 AI 搬家</b>　选地图和内置选手，点「开始模拟」。先试跑 30 秒，结果出来后点「看回放」。这里的时长是游戏内时间。要复现计时赛制，点「正赛开赛提示词」。</p>
 <p><b>打开回放</b>　重看电脑上保存的 .moving.json。自己的 .cjs 策略文件请在「看 AI 搬家」里导入。</p><h2>真人试玩</h2><p>勾选「真人控制」用键盘操作。取消勾选，由对应选手的程序接管该员工。混合模式按真人自己的移动键开始，镜头跟随真人。两人都交给 AI 时，按空格开局。AI 按自己的策略决定是否帮忙，F 呼叫合抬只在双真人模式生效。</p>
 <p>左键拖动旋转镜头，右键平移，滚轮缩放。面向货物靠近后按抓放键。</p>
 <table><thead><tr><th>动作</th><th>一号</th><th>二号</th></tr></thead><tbody>

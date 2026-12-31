@@ -13,4 +13,4 @@
 | 07 | [豆包](07-doubao/README.md) | [bot.cjs](07-doubao/bot.cjs) | 02:00:30 | 8 |
 | 08 | [MiniMax M4](08-minimax/README.md) | [bot.cjs](08-minimax/bot.cjs) | 02:03:56 | 6 |
 
-[十轮计分口径](../tournament/README.md) · [策略对比](../analysis/README.md) · [编写自己的程序](../docs/CHALLENGE.md)
+[十轮计分口径](../tournament/README.md) · [策略对比](../analysis/README.md) · [正赛开赛提示词](../docs/CHALLENGE.md)

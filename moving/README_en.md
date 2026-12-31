@@ -27,20 +27,13 @@ F requests help in two-human mode, V opens the cargo list, P pauses, R restarts.
 
 The second tab runs the selected program on your device. No Node.js or model account is required. Choose a built-in entrant or import a trusted .cjs strategy. Run a 30-second preview or a five-minute game. Watch the result or save it before reloading or starting another simulation. This browser mode is for practice and does not enforce tournament process limits.
 
-To enter your own bot, open the extracted project folder in a coding assistant and send this prompt:
+## Official timed competition
 
-> Read docs/CHALLENGE.md and the workspace guides. Create a standalone my-bot.cjs next to index.html that controls both movers across all four maps. Run a short test, then full levels, improve the strategy and report actual scores and any untested cases. Leave the game and existing entrants unchanged.
+The organizer runs `node competition/create-room.cjs 01` from `moving/` on Windows with NTFS, .NET Framework 4.x and Node.js 22.13+ (22.23.5 at the event). Select 01–08 for the [original seat prompts](docs/CHALLENGE.md). Open only the new `选手工作区` for that entrant and send the generated `开赛提示词.txt` in a fresh session. The repository contains other entrants’ solutions and must stay outside the entrant's workspace.
 
-In the lobby choose 看 AI 搬家 → 导入自己的 AI → 选择本地程序 and select my-bot.cjs. Choose a duration and start the simulation.
+Provisioning does not start the clock. The first launch starts timed reading, development and testing. One `bot.cjs` controls both movers across all four levels. Submission opens at minute 120 and locks automatically at minute 150. The [original instructions](competition/template/选手工作区/参赛须知.md) and [task](competition/template/选手工作区/本场任务.md) specify practice seeds 2026–2028 and one undisclosed evaluation seed. The subsequent nine rounds reused the locked submissions.
 
-Optional terminal workflow with Node.js 22.13+ in the project root:
-
-```sh
-node challenge.cjs --bot starter --seed 2026 --level 1 --seconds 30
-node tournament/score.cjs
-```
-
-Pass 01–08 or a trusted .cjs path to --bot. For all four levels, use --level all --seconds 300. Import a generated .moving.json from runs/ in the third tab. Each replay simulates recorded inputs locally. Use the timeline and speed controls to review your own test.
+For post-match review, use the second tab to simulate a trusted submission or run `node challenge.cjs --bot 01 --seed 2026 --level 1 --seconds 30`. Import a generated `.moving.json` from `runs/` in the third tab.
 
 Press H to toggle a compact overlay with remaining time, banked value and a persistent restore button. The leaderboard separates event records from local results. Local best scores are grouped by seed and duration, with total ranking enabled once all four levels have been completed. Local scores are stored in this browser. CLI results can be imported from .moving.json files.
 

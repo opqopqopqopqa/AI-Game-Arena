@@ -71,7 +71,7 @@ nav{border-bottom:1px solid #ccd8cd;gap:25px}nav button{font-size:17px;border-ra
 @media(max-height:850px) and (min-width:950px){.hero{padding:12px 0}.hero h1{font-size:33px}.heading{margin-top:12px}#maps img{aspect-ratio:2.65}#bottom{margin-top:13px}.box{padding:14px 20px}.team{margin-top:5px}}
 
 #showTask{font-size:13px;padding:5px 10px;margin:3px 0}
-#taskPrompt{display:block;width:100%;resize:vertical;font:inherit;line-height:1.6;font-size:14px;color:#163e3b;background:#eff7f1;border:1px solid #c4dbd2;border-radius:10px;padding:10px;margin-bottom:12px}
+#taskPrompt{display:block;width:100%;font:14px/1.6 Consolas,monospace;color:#163e3b;background:#eff7f1;border:1px solid #c4dbd2;border-radius:10px;padding:10px;margin-bottom:12px}
 #taskNotice{font-size:14px;color:#256255;margin-top:6px}
 #botTask a{color:#196454}
-#copyTask,#toImport{background:#176955;color:white;border-color:transparent}
+#copyTask{background:#176955;color:white;border-color:transparent}

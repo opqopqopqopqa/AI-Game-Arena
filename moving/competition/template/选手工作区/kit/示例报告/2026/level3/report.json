@@ -1,0 +1,1210 @@
+{
+  "engine": "博物馆调整版 cargo-8",
+  "api": "1.0",
+  "tool": "1.5.1",
+  "exportRange": {
+    "fromTick": 0,
+    "toTick": 1800,
+    "statesEvery": 0
+  },
+  "debugTruncated": false,
+  "started": "2026-12-24T17:32:06.032Z",
+  "seed": 2026,
+  "level": 3,
+  "status": "short",
+  "stopReason": "shortTest",
+  "mode": "ai",
+  "program": "bot.example.cjs",
+  "sha256": "8eda21a650147d9992013bef83e2be0d340cbdfdde111badb962cdf7065e04fe",
+  "requestedTicks": 1800,
+  "diagnostics": true,
+  "budget": {
+    "initMs": 5000,
+    "stepMs": 1000,
+    "maxHeapMB": 192
+  },
+  "thresholds": {
+    "version": "1.1",
+    "teamGrace": 5,
+    "hz": 60,
+    "long": 300,
+    "repeatWindow": 1200,
+    "repeatMin": 3,
+    "repeatRadius": 1.5,
+    "repeatHeight": 1,
+    "loopWindow": 600,
+    "activeMin": 480,
+    "moveMin": 0.1,
+    "travel": 6,
+    "radius": 2,
+    "net": 0.75,
+    "height": 0.3,
+    "reversals": 8,
+    "dot": -0.8,
+    "inputNet": 0.5,
+    "grabWindow": 600,
+    "pairs": 5,
+    "idle": 900,
+    "team": 180,
+    "gap": 1800
+  },
+  "files": {
+    "inputs": "inputs.csv",
+    "events": "events.jsonl",
+    "anomalies": "anomalies.jsonl",
+    "report": "report.json",
+    "readme": "report.md",
+    "snapshots": "snapshots.csv",
+    "rawAnomalies": "anomalies.raw.jsonl"
+  },
+  "ticks": 1800,
+  "gameSec": 30,
+  "score": 0,
+  "fullScore": 73090,
+  "delivered": 0,
+  "caught": 0,
+  "animalScore": 0,
+  "loss": 0,
+  "broken": 0,
+  "mechanics": {
+    "jumps": 0,
+    "springs": 0,
+    "throws": 0,
+    "equips": 0,
+    "sharedHold": {
+      "episodes": 0,
+      "ticks": 0,
+      "seconds": 0
+    },
+    "teamLift": {
+      "episodes": 0,
+      "ticks": 0,
+      "seconds": 0
+    },
+    "teamDrag": {
+      "episodes": 0,
+      "ticks": 0,
+      "seconds": 0
+    },
+    "byPlayer": {
+      "P1": {
+        "floorTicks": {
+          "1": 1800
+        },
+        "connectionTicks": 0,
+        "airborneTicks": 0,
+        "otherTicks": 0
+      },
+      "P2": {
+        "floorTicks": {
+          "1": 1800
+        },
+        "connectionTicks": 0,
+        "airborneTicks": 0,
+        "otherTicks": 0
+      }
+    },
+    "byMinute": [
+      {
+        "startTick": 0,
+        "endTick": 1800,
+        "points": 0,
+        "total": 0
+      }
+    ],
+    "scorelessTailSec": 30
+  },
+  "scoreEvery30s": [
+    {
+      "tick": 1800,
+      "score": 0
+    }
+  ],
+  "lastScoreTick": null,
+  "lastScoreSec": null,
+  "longestScoreGap": {
+    "startTick": 0,
+    "endTick": 1800,
+    "durationSec": 30
+  },
+  "players": {
+    "P1": {
+      "falls": 0,
+      "fallReasons": {},
+      "downTicks": 0,
+      "blockStarts": 0,
+      "blockedTicks": 0,
+      "longestBlockTicks": 0,
+      "idleTicks": 1800,
+      "grabs": 0,
+      "releases": 0,
+      "heldTicks": 0,
+      "downSec": 0,
+      "blockedSec": 0,
+      "longestBlockSec": 0,
+      "idleSec": 30,
+      "heldSec": 0
+    },
+    "P2": {
+      "falls": 0,
+      "fallReasons": {},
+      "downTicks": 0,
+      "blockStarts": 0,
+      "blockedTicks": 0,
+      "longestBlockTicks": 0,
+      "idleTicks": 1800,
+      "grabs": 0,
+      "releases": 0,
+      "heldTicks": 0,
+      "downSec": 0,
+      "blockedSec": 0,
+      "longestBlockSec": 0,
+      "idleSec": 30,
+      "heldSec": 0
+    }
+  },
+  "accounting": {
+    "checks": 30,
+    "firstMismatch": null
+  },
+  "eventCount": 0,
+  "eventCounts": {},
+  "remainingAnimals": 4,
+  "remainingAnimalValue": 5500,
+  "anomalyCounts": {
+    "IDLE": 2,
+    "SCORE_GAP": 1
+  },
+  "anomalies": [
+    {
+      "type": "IDLE",
+      "name": "可控无输入",
+      "scope": "player",
+      "playerId": "P1",
+      "startTick": 0,
+      "triggerTick": 900,
+      "evidence": {
+        "center": {
+          "x": 19.500091552734375,
+          "y": 0.6187204122543335,
+          "z": 21.00006103515625
+        },
+        "input": "none",
+        "grounded": true,
+        "canControl": true
+      },
+      "endTick": 1800,
+      "durationSec": 30,
+      "endReason": "roundEnd"
+    },
+    {
+      "type": "IDLE",
+      "name": "可控无输入",
+      "scope": "player",
+      "playerId": "P2",
+      "startTick": 0,
+      "triggerTick": 900,
+      "evidence": {
+        "center": {
+          "x": 14.249801635742188,
+          "y": 0.6187204122543335,
+          "z": 21.749984741210938
+        },
+        "input": "none",
+        "grounded": true,
+        "canControl": true
+      },
+      "endTick": 1800,
+      "durationSec": 30,
+      "endReason": "roundEnd"
+    },
+    {
+      "type": "SCORE_GAP",
+      "name": "全队无得分",
+      "scope": "team",
+      "playerId": null,
+      "startTick": 0,
+      "triggerTick": 1800,
+      "evidence": {
+        "scoreAtStart": 0,
+        "lastScoreTick": null
+      },
+      "endTick": 1800,
+      "durationSec": 30,
+      "endReason": "roundEnd"
+    }
+  ],
+  "snapshotColumns": [
+    "sec",
+    "score",
+    "loss",
+    "delivered",
+    "caught",
+    "P1",
+    "P2"
+  ],
+  "playerColumns": [
+    "x",
+    "y",
+    "z",
+    "heldItemIdOrDash",
+    "falls"
+  ],
+  "snapshots": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      4,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      5,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      7,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      8,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      9,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      10,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      11,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      12,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      13,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      14,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      15,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      16,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      17,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      18,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      19,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      20,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      21,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      22,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      23,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      24,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      25,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      26,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      27,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      28,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      29,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ],
+    [
+      30,
+      0,
+      0,
+      0,
+      0,
+      [
+        19.5,
+        0.62,
+        21,
+        "-",
+        0
+      ],
+      [
+        14.25,
+        0.62,
+        21.75,
+        "-",
+        0
+      ]
+    ]
+  ],
+  "finalPlayers": [
+    {
+      "id": "P1",
+      "center": {
+        "x": 19.500091552734375,
+        "y": 0.6187204122543335,
+        "z": 21.00006103515625
+      },
+      "velocity": {
+        "x": 1.9469700518470745e-8,
+        "y": 0,
+        "z": -8.621737102032512e-9
+      },
+      "heldItemId": null,
+      "falls": 0
+    },
+    {
+      "id": "P2",
+      "center": {
+        "x": 14.249801635742188,
+        "y": 0.6187204122543335,
+        "z": 21.749984741210938
+      },
+      "velocity": {
+        "x": 4.541711007277627e-7,
+        "y": 0,
+        "z": 0
+      },
+      "heldItemId": null,
+      "falls": 0
+    }
+  ],
+  "rawAnomalyCounts": {
+    "IDLE": 2,
+    "SCORE_GAP": 1
+  },
+  "remainingCargo": 49,
+  "remainingCargoValue": 67590,
+  "missByPlayer": {
+    "P1": 0,
+    "P2": 0
+  },
+  "missCount": 0,
+  "missRunCount": 0,
+  "longestMissRuns": [],
+  "error": null,
+  "timing": {
+    "engineMs": 243.84,
+    "init": {
+      "ok": true,
+      "totalMs": 102.2627,
+      "packetMs": 4.1188999999999965,
+      "hostMs": 11.823999999999998,
+      "otherMs": 86.3198,
+      "budgetMs": 5000,
+      "waitMs": 98.1438,
+      "ipcWriteMs": 82.00530000000003,
+      "phase": "init",
+      "compileMs": 8.6768,
+      "initMs": 3.0456000000000003
+    },
+    "calls": {
+      "attempts": 1800,
+      "completed": 1800,
+      "avgMs": 0.61,
+      "maxMs": 9.611,
+      "p95Ms": 1.225,
+      "p99Ms": 1.789,
+      "avgHostMs": 0.185,
+      "avgPacketMs": 0.113,
+      "avgOtherMs": 0.312,
+      "slowest": [
+        {
+          "ok": true,
+          "totalMs": 9.611,
+          "packetMs": 0.135,
+          "hostMs": 8.741,
+          "otherMs": 0.735,
+          "budgetMs": 1000,
+          "waitMs": 9.476,
+          "ipcWriteMs": 0.307,
+          "phase": "next",
+          "tick": 371
+        },
+        {
+          "ok": true,
+          "totalMs": 5.928,
+          "packetMs": 0.084,
+          "hostMs": 0.321,
+          "otherMs": 5.522,
+          "budgetMs": 1000,
+          "waitMs": 5.844,
+          "ipcWriteMs": 0.12,
+          "phase": "next",
+          "tick": 383
+        },
+        {
+          "ok": true,
+          "totalMs": 4.332,
+          "packetMs": 0.085,
+          "hostMs": 1.885,
+          "otherMs": 2.361,
+          "budgetMs": 1000,
+          "waitMs": 4.247,
+          "ipcWriteMs": 0.139,
+          "phase": "next",
+          "tick": 399
+        },
+        {
+          "ok": true,
+          "totalMs": 4.201,
+          "packetMs": 0.482,
+          "hostMs": 0.567,
+          "otherMs": 3.152,
+          "budgetMs": 1000,
+          "waitMs": 3.719,
+          "ipcWriteMs": 3.584,
+          "phase": "next",
+          "tick": 54
+        },
+        {
+          "ok": true,
+          "totalMs": 3.709,
+          "packetMs": 0.096,
+          "hostMs": 0.246,
+          "otherMs": 3.367,
+          "budgetMs": 1000,
+          "waitMs": 3.613,
+          "ipcWriteMs": 2.406,
+          "phase": "next",
+          "tick": 373
+        },
+        {
+          "ok": true,
+          "totalMs": 2.697,
+          "packetMs": 0.124,
+          "hostMs": 0.288,
+          "otherMs": 2.285,
+          "budgetMs": 1000,
+          "waitMs": 2.573,
+          "ipcWriteMs": 0.126,
+          "phase": "next",
+          "tick": 387
+        },
+        {
+          "ok": true,
+          "totalMs": 2.639,
+          "packetMs": 0.279,
+          "hostMs": 0.531,
+          "otherMs": 1.828,
+          "budgetMs": 1000,
+          "waitMs": 2.36,
+          "ipcWriteMs": 2.232,
+          "phase": "next",
+          "tick": 7
+        },
+        {
+          "ok": true,
+          "totalMs": 2.499,
+          "packetMs": 0.167,
+          "hostMs": 0.297,
+          "otherMs": 2.034,
+          "budgetMs": 1000,
+          "waitMs": 2.332,
+          "ipcWriteMs": 0.173,
+          "phase": "next",
+          "tick": 375
+        },
+        {
+          "ok": true,
+          "totalMs": 2.423,
+          "packetMs": 0.088,
+          "hostMs": 0.121,
+          "otherMs": 2.214,
+          "budgetMs": 1000,
+          "waitMs": 2.335,
+          "ipcWriteMs": 2.255,
+          "phase": "next",
+          "tick": 1283
+        },
+        {
+          "ok": true,
+          "totalMs": 2.243,
+          "packetMs": 0.173,
+          "hostMs": 0.234,
+          "otherMs": 1.836,
+          "budgetMs": 1000,
+          "waitMs": 2.07,
+          "ipcWriteMs": 1.949,
+          "phase": "next",
+          "tick": 1160
+        }
+      ],
+      "recent": [
+        {
+          "ok": true,
+          "totalMs": 0.614,
+          "packetMs": 0.1,
+          "hostMs": 0.187,
+          "otherMs": 0.327,
+          "budgetMs": 1000,
+          "waitMs": 0.514,
+          "ipcWriteMs": 0.466,
+          "phase": "next",
+          "tick": 1791
+        },
+        {
+          "ok": true,
+          "totalMs": 0.448,
+          "packetMs": 0.082,
+          "hostMs": 0.119,
+          "otherMs": 0.247,
+          "budgetMs": 1000,
+          "waitMs": 0.366,
+          "ipcWriteMs": 0.329,
+          "phase": "next",
+          "tick": 1792
+        },
+        {
+          "ok": true,
+          "totalMs": 0.409,
+          "packetMs": 0.078,
+          "hostMs": 0.105,
+          "otherMs": 0.225,
+          "budgetMs": 1000,
+          "waitMs": 0.331,
+          "ipcWriteMs": 0.294,
+          "phase": "next",
+          "tick": 1793
+        },
+        {
+          "ok": true,
+          "totalMs": 0.42,
+          "packetMs": 0.08,
+          "hostMs": 0.118,
+          "otherMs": 0.222,
+          "budgetMs": 1000,
+          "waitMs": 0.34,
+          "ipcWriteMs": 0.303,
+          "phase": "next",
+          "tick": 1794
+        },
+        {
+          "ok": true,
+          "totalMs": 0.36,
+          "packetMs": 0.076,
+          "hostMs": 0.105,
+          "otherMs": 0.179,
+          "budgetMs": 1000,
+          "waitMs": 0.284,
+          "ipcWriteMs": 0.248,
+          "phase": "next",
+          "tick": 1795
+        },
+        {
+          "ok": true,
+          "totalMs": 0.381,
+          "packetMs": 0.075,
+          "hostMs": 0.126,
+          "otherMs": 0.18,
+          "budgetMs": 1000,
+          "waitMs": 0.305,
+          "ipcWriteMs": 0.162,
+          "phase": "next",
+          "tick": 1796
+        },
+        {
+          "ok": true,
+          "totalMs": 0.377,
+          "packetMs": 0.075,
+          "hostMs": 0.158,
+          "otherMs": 0.144,
+          "budgetMs": 1000,
+          "waitMs": 0.302,
+          "ipcWriteMs": 0.162,
+          "phase": "next",
+          "tick": 1797
+        },
+        {
+          "ok": true,
+          "totalMs": 0.346,
+          "packetMs": 0.078,
+          "hostMs": 0.111,
+          "otherMs": 0.156,
+          "budgetMs": 1000,
+          "waitMs": 0.268,
+          "ipcWriteMs": 0.19,
+          "phase": "next",
+          "tick": 1798
+        },
+        {
+          "ok": true,
+          "totalMs": 0.332,
+          "packetMs": 0.072,
+          "hostMs": 0.106,
+          "otherMs": 0.154,
+          "budgetMs": 1000,
+          "waitMs": 0.26,
+          "ipcWriteMs": 0.184,
+          "phase": "next",
+          "tick": 1799
+        },
+        {
+          "ok": true,
+          "totalMs": 1.021,
+          "packetMs": 0.076,
+          "hostMs": 0.098,
+          "otherMs": 0.847,
+          "budgetMs": 1000,
+          "waitMs": 0.945,
+          "ipcWriteMs": 0.886,
+          "phase": "next",
+          "tick": 1800
+        }
+      ]
+    },
+    "prepareSec": 0.439,
+    "simulationSec": 4.023,
+    "botStartupMs": 116.645,
+    "botCallsMs": 1134.733,
+    "avgCallMs": 0.61,
+    "writeSec": 0.033,
+    "wallSec": 4.495,
+    "speedup": 6.674
+  }
+}

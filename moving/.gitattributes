@@ -14,3 +14,8 @@ viewer/event-scores.js linguist-generated=true
 workspace/engine.cjs linguist-generated=true -diff
 play.html linguist-generated=true
 *.csv -text
+
+# Preserve original event bytes, including Windows line endings.
+competition/template/** -text -whitespace
+competition/opus/** -text -whitespace
+competition/template/选手工作区/kit/engine.cjs linguist-generated=true -diff
