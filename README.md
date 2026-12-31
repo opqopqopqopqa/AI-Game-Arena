@@ -2,13 +2,19 @@
 
 [English](README_en.md)
 
-同一套规则，八种解法。这里收录 AI 编程比赛中的游戏、选手程序和成绩。可以自己玩，也可以按原赛制为八个席位分别建立独立的计时工作区。
-
 ## [AI 搬家大作战](moving/README.md)
 
-**[下载正赛版 ZIP](https://github.com/opqopqopqopqa/AI-Game-Arena/archive/refs/heads/main.zip)** · [八份开赛提示词与建场步骤](moving/docs/CHALLENGE.md)
+**[下载一键开赛正赛版 ZIP](https://github.com/opqopqopqopqa/AI-Game-Arena/archive/refs/heads/main.zip)** · [开赛规则](moving/docs/CHALLENGE.md) · [冠军 Opus 的交卷代码](moving/bots/05-opus/bot.cjs) · [八位选手](moving/bots/README.md)
 
-复现正赛请使用上方下载包。主办方为每个席位单独建场，只给选手打开生成的「选手工作区」。解压后请确认包含 `moving/competition/` 目录。如果手头的旧包没有这个目录，请重新下载。
+### 让自己的 AI 参赛
+
+1. 完整解压，在 Windows x64 上双击与 `moving` 文件夹并列的 **一键开赛.exe**。赛场会自动打开，开赛提示词已复制。无需安装 Node.js 或选择席位。
+2. 在能读写本地文件、运行命令的 AI 编程助手中，只打开刚生成的 **选手工作区**。请勿打开整个仓库，里面有其他选手的程序。
+3. 新建对话，按 **Ctrl + V** 粘贴并发送。AI 执行第一条开赛命令后计时，120 分钟起可交卷，150 分钟自动收卷。
+
+再次双击会回到当前赛场，计时不重置。剪贴板被覆盖时，点「重新复制开赛提示词」。如需新的独立赛场，点「另开一场」。
+
+### 四关搬家
 
 两名员工，一辆卡车，每关五分钟。把家具完整搬进车厢，松手，等它放稳。双人床怎么下楼？异形展品怎么过窄门？到了灯塔，从四楼往下扔会不会更快？
 

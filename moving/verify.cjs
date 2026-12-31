@@ -22,6 +22,16 @@ for(let i=1;i<=8;i++){
  assert(read('docs/CHALLENGE.md').includes('../competition/'+file))
 }
 console.log('OK  original event documents / 8 start prompts / timer & submission kit')
+const quick=require('./competition/quick-room.cjs')
+const portable=kit.get('prompts/05.txt')
+assert.equal(sha(portable),'0f39fec6cc45121f125a332d4705db027764ded54792b51c532faf63e1624139')
+const prompt=require('./competition/create-room.cjs').independentPrompt(kit)
+assert.equal(prompt,portable.toString('utf8').replace('你的参赛身份是 05 号选手「Opus 5.6」。','你的参赛身份是独立参赛选手。'))
+assert.equal(sha(bytes('competition/runtime/node.exe')),quick.nodeHash)
+assert.equal(sha(bytes('competition/runtime/NODE-LICENSE.txt')),quick.licenseHash)
+assert.equal(bytes('../一键开赛.exe').subarray(0,2).toString(),'MZ')
+assert.equal(sha(bytes('bots/05-opus/bot.cjs')),'ec1ad8dbff440fb9b43fca092aee09a2928fefe12109978705ce56b3bfe0b16e')
+console.log('OK  one-click launcher / portable runtime / exactly one identity change / original Opus')
 const payload=(f,key)=>{
  const src=read(f).trim(),marker='window.'+key+'='
  const start=src.indexOf(marker)

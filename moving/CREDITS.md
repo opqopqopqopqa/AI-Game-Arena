@@ -8,6 +8,7 @@
 | Rapier 0.17.3 | @dimforge/rapier3d-deterministic-compat，[Apache 2.0](workspace/LICENSE-Apache-2.0.txt) |
 | Sol 基础模型 | [meow-ai-arena](https://github.com/chen-006/meow-ai-arena)，[MIT](assets/cast/LICENSE-meow.txt) |
 | esbuild 0.24.2 | 本地构建工具，不随项目附带可执行文件 |
+| Node.js 22.23.5 Windows x64 | [OpenJS Foundation 官方发行文件](https://nodejs.org/dist/v22.23.5/win-x64/node.exe)，[许可与第三方声明](competition/runtime/NODE-LICENSE.txt) |
 
 角色形象设计参考：小叶子XIYZ（B 站）；美术和制作：喵了个猫了个咪了个猫。
 

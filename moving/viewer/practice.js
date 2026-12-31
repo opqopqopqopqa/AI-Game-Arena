@@ -168,24 +168,7 @@
 })()
 
 ;(()=>{
- const dialog=$('botTask'), command=$('taskPrompt'), notice=$('taskNotice'), seat=$('taskSeat')
- function selectSeat(){
-   command.value='node competition/create-room.cjs '+seat.value
-   $('promptLink').href='competition/prompts/'+seat.value+'.txt'
-   notice.textContent=''
- }
- seat.onchange=selectSeat
- $('showTask').onclick=()=>{selectSeat();dialog.showModal()}
+ const dialog=$('botTask')
+ $('showTask').onclick=()=>dialog.showModal()
  $('closeTask').onclick=()=>dialog.close()
- $('copyTask').onclick=async()=>{
-   const value=command.value
-   try{
-     await navigator.clipboard.writeText(value)
-     if(value===command.value)notice.textContent='已复制 '+seat.value+' 号建场命令。请由主办方在 moving 目录运行。'
-   }catch{
-     if(value!==command.value)return
-     command.focus();command.select()
-     notice.textContent='已选中建场命令，请按 Ctrl+C 复制。'
-   }
- }
 })()

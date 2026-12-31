@@ -18,4 +18,7 @@ play.html linguist-generated=true
 # Preserve original event bytes, including Windows line endings.
 competition/template/** -text -whitespace
 competition/opus/** -text -whitespace
+competition/runtime/** -text -whitespace
+competition/runtime/node.exe binary
+competition/launcher/build.ps1 -text
 competition/template/选手工作区/kit/engine.cjs linguist-generated=true -diff

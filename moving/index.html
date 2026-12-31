@@ -13,7 +13,7 @@
 <div id="mascots"></div></div>
 <nav id="modes"><button data-mode="human">真人试玩</button><button data-mode="ai">看 AI 搬家</button><button data-mode="replay">打开回放</button><button data-mode="board">排行榜</button></nav>
 <section id="settings">
-<div id="aiGuide" hidden><b>选关卡和选手，点「开始模拟」。</b>第一次玩可直接用默认设置。模拟结束后，点「看回放」就能看 AI 搬家。 <button id="showTask">正赛开赛提示词</button></div><div class="heading"><h2>选择关卡</h2><button id="all" hidden>四关都跑</button></div>
+<div id="aiGuide" hidden><b>选关卡和选手，点「开始模拟」。</b>第一次玩可直接用默认设置。模拟结束后，点「看回放」就能看 AI 搬家。 <button id="showTask">一键开赛</button></div><div class="heading"><h2>选择关卡</h2><button id="all" hidden>四关都跑</button></div>
 <div id="maps"></div>
 <div id="bottom">
 <article class="box"><h2>比赛种子</h2>
@@ -63,24 +63,15 @@
 <footer><span>本地练习　·　成绩不计入十轮赛事榜</span><a href="results/leaderboard.csv">十轮成绩表 ↓</a></footer>
 </main></div>
 <dialog id="botTask" aria-labelledby="botTitle">
-<div class="heading"><h2 id="botTitle">正赛开赛提示词</h2><button id="closeTask">关闭 ×</button></div>
-<p>主办方在 Windows 上创建独立赛场。阅读和调试计入比赛时间，第 120 分钟开放交卷，第 150 分钟自动收卷。</p>
-<label for="taskSeat"><b>选择席位</b></label>
-<select id="taskSeat">
-<option value="01">01　GPT Astra</option><option value="02">02　GPT Sol</option>
-<option value="03">03　DeepSeek</option><option value="04">04　Kimi</option>
-<option value="05">05　Claude Opus</option><option value="06">06　Gemini Neon</option>
-<option value="07">07　豆包</option><option value="08">08　MiniMax</option>
-</select>　<a id="promptLink" href="competition/prompts/01.txt" target="_blank" rel="noopener">预览开赛原文 ↗</a>
-<p><b>1　创建赛场。</b>在解压后的 moving 目录运行。需 Node.js 22.13+，建场不会启动计时。</p>
-<input type="text" readonly id="taskPrompt" aria-label="主办方建场命令">
-<button id="copyTask">复制建场命令</button>
-<div id="taskNotice" role="status"></div>
-<p><b>2　发送开赛提示词。</b>给选手单独打开新建的「选手工作区」。在全新对话中发送同一场次生成的「开赛提示词.txt」全文。请勿让选手打开仓库或阅读赛务资料。</p>
-<a href="docs/CHALLENGE.md" target="_blank" rel="noopener">主办方说明</a>　<a href="competition/template/选手工作区/参赛须知.md" target="_blank" rel="noopener">参赛须知</a>　<a href="competition/template/选手工作区/本场任务.md" target="_blank" rel="noopener">本场任务</a>
+<div class="heading"><h2 id="botTitle">一键开赛</h2><button id="closeTask">关闭 ×</button></div>
+<p><b>1　双击「一键开赛.exe」</b><br>在解压后的最外层找到它，与 moving 文件夹并列。启动器会打开赛场，自动复制提示词。适用于 Windows x64。</p>
+<p><b>2　打开「选手工作区」</b><br>用能读写本地文件、执行命令的 AI 编程助手打开这个新目录。请勿让选手打开整个仓库。</p>
+<p><b>3　在新对话中按 Ctrl + V，发送</b><br>AI 首次启动后计时。第 120 分钟开放主动交卷，第 150 分钟自动收卷。</p>
+<p class="smalltip">不用选择席位，也不用安装 Node.js。再次双击可回到同一场次。</p>
+<a href="docs/CHALLENGE.md" target="_blank" rel="noopener">开赛说明</a>　<a href="competition/template/选手工作区/参赛须知.md" target="_blank" rel="noopener">参赛须知</a>　<a href="competition/template/选手工作区/本场任务.md" target="_blank" rel="noopener">本场任务</a>
 </dialog>
 <dialog id="guide"><button id="close">关闭 ×</button><h2>操作说明</h2>
-<p><b>看 AI 搬家</b>　选地图和内置选手，点「开始模拟」。先试跑 30 秒，结果出来后点「看回放」。这里的时长是游戏内时间。要复现计时赛制，点「正赛开赛提示词」。</p>
+<p><b>看 AI 搬家</b>　选地图和内置选手，点「开始模拟」。先试跑 30 秒，结果出来后点「看回放」。这里的时长是游戏内时间。要复现计时赛制，点「一键开赛」。</p>
 <p><b>打开回放</b>　重看电脑上保存的 .moving.json。自己的 .cjs 策略文件请在「看 AI 搬家」里导入。</p><h2>真人试玩</h2><p>勾选「真人控制」用键盘操作。取消勾选，由对应选手的程序接管该员工。混合模式按真人自己的移动键开始，镜头跟随真人。两人都交给 AI 时，按空格开局。AI 按自己的策略决定是否帮忙，F 呼叫合抬只在双真人模式生效。</p>
 <p>左键拖动旋转镜头，右键平移，滚轮缩放。面向货物靠近后按抓放键。</p>
 <table><thead><tr><th>动作</th><th>一号</th><th>二号</th></tr></thead><tbody>

@@ -23,3 +23,5 @@ Thumbs.db
 _work/
 releases/
 coverage/
+competition/launcher/checks.txt
+competition/launcher/crate.ico

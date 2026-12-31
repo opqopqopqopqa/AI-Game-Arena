@@ -29,7 +29,7 @@ The second tab runs the selected program on your device. No Node.js or model acc
 
 ## Official timed competition
 
-The organizer runs `node competition/create-room.cjs 01` from `moving/` on Windows with NTFS, .NET Framework 4.x and Node.js 22.13+ (22.23.5 at the event). Select 01–08 for the [original seat prompts](docs/CHALLENGE.md). Open only the new `选手工作区` for that entrant and send the generated `开赛提示词.txt` in a fresh session. The repository contains other entrants’ solutions and must stay outside the entrant's workspace.
+Extract the package on Windows x64 and double-click **一键开赛.exe** next to `moving/`. The launcher prepares a separate workspace and copies the opening prompt. Open only the generated `选手工作区` in a coding assistant and paste the prompt into a fresh chat. The original portable Opus prompt is used with just the entrant identity line replaced. The runtime is bundled. See [organizer instructions](docs/CHALLENGE.md) and [Opus’s submitted code](bots/05-opus/bot.cjs).
 
 Provisioning does not start the clock. The first launch starts timed reading, development and testing. One `bot.cjs` controls both movers across all four levels. Submission opens at minute 120 and locks automatically at minute 150. The [original instructions](competition/template/选手工作区/参赛须知.md) and [task](competition/template/选手工作区/本场任务.md) specify practice seeds 2026–2028 and one undisclosed evaluation seed. The subsequent nine rounds reused the locked submissions.
 
