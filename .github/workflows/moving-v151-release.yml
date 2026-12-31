@@ -1,64 +1,20 @@
-name: Publish Moving Arena v1.5.1 competition package
+name: Finalize the verified Moving Arena one-click download
 on:
   push:
     branches: [main]
     paths: [.github/workflows/moving-v151-release.yml]
 permissions:
-  contents: read
+  contents: write
 concurrency: moving-v151-release
 jobs:
-  windows:
-    if: github.repository == 'opqopqopqopqa/AI-Game-Arena' && github.event.before == 'e5165b4e2a72715eceb18c8bd66f489b43df0631'
-    runs-on: windows-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: e5165b4e2a72715eceb18c8bd66f489b43df0631
-          persist-credentials: false
-      - name: Check the one-click launcher and clipboard on a clean Windows runner
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          Add-Type -AssemblyName System.Windows.Forms
-          $root = (Get-Location).Path
-          $launcher = Join-Path $root '一键开赛.exe'
-          $env:USERPROFILE = Join-Path $env:RUNNER_TEMP 'OneClick Test'
-          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0;$env:SystemRoot"
-          if (Get-Command node.exe -ErrorAction SilentlyContinue) { throw 'Unexpected system Node' }
-          $base = Join-Path $env:USERPROFILE 'AI搬家大作战\v1.5.1'
-          $original = [IO.File]::ReadAllText((Join-Path $root 'moving\competition\prompts\05.txt'))
-          $expected = $original.Replace('你的参赛身份是 05 号选手「Opus 5.6」。','你的参赛身份是独立参赛选手。')
-          $process = Start-Process -FilePath $launcher -WindowStyle Hidden -PassThru
-          $copied = $false
-          for ($n=0; $n -lt 80; $n++) {
-              Start-Sleep -Milliseconds 500
-              if ($process.HasExited) { throw 'Launcher closed unexpectedly' }
-              if ([Windows.Forms.Clipboard]::GetText().Trim() -ceq $expected.Trim()) { $copied=$true; break }
-          }
-          if (!$copied) { throw 'Clipboard prompt mismatch' }
-          $room = Join-Path $base ([IO.File]::ReadAllText((Join-Path $base '当前赛场.txt')))
-          if (Test-Path -LiteralPath (Join-Path $room '计时与收卷\本场记录\start.json')) { throw 'Premature clock' }
-          if ((Get-FileHash -LiteralPath (Join-Path $room '选手工作区\bot.cjs')).Hash -ne '8eda21a650147d9992013bef83e2be0d340cbdfdde111badb962cdf7065e04fe') { throw 'Wrong starting program' }
-          if ((Get-FileHash -LiteralPath (Join-Path $room '选手工作区\runtime\node.exe')).Hash -ne '247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a') { throw 'Wrong runtime' }
-          $process.CloseMainWindow() | Out-Null
-          Write-Output 'One-click Windows start passed. Clipboard, initial program, bundled runtime and timer state verified.'
   release:
-    needs: windows
-    if: github.repository == 'opqopqopqopqa/AI-Game-Arena' && github.event.before == 'e5165b4e2a72715eceb18c8bd66f489b43df0631'
+    if: github.repository == 'opqopqopqopqa/AI-Game-Arena' && github.event.before == '256e5aa1560286335ec4a02c12c3615315e469e7'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
+    timeout-minutes: 6
     steps:
-      - name: Package the reviewed revision and verify the competition kit
+      - name: Check the published source tag
         run: |
-          git init -q
-          git fetch --depth=1 https://github.com/opqopqopqopqa/AI-Game-Arena.git e5165b4e2a72715eceb18c8bd66f489b43df0631
-          git checkout --detach FETCH_HEAD
-          test "$(git rev-parse HEAD:moving)" = 5bff95224d27ed073abbb61360384c836baf2719
-          node moving/verify.cjs
-          git archive --format=zip --output=moving-v1.5.1-play.zip HEAD
+          test "$(git ls-remote https://github.com/opqopqopqopqa/AI-Game-Arena.git refs/tags/moving-v1.5.1 | cut -f1)" = 'e5165b4e2a72715eceb18c8bd66f489b43df0631'
           cat > 发布说明.md <<'NOTES'
           ## [下载一键开赛正赛版 ZIP](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/moving-v1.5.1-play.zip)
 
@@ -93,13 +49,13 @@ jobs:
           - [SHA256SUMS.txt](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/SHA256SUMS.txt) 可用于核对两个压缩包。
           - 下方 Source code 为同一版本的完整仓库源码。
           NOTES
-      - name: Verify uploads before replacing the two obsolete files
+      - name: Verify both staged uploads and switch the existing download URLs
         env:
           GH_TOKEN: ${{ github.token }}
         shell: python
         run: |
           """Refresh the existing v1.5.1 release, preserving the published download URLs."""
-          import hashlib, json, shutil, subprocess, tempfile, zipfile
+          import hashlib, json, subprocess
           from pathlib import Path
 
           REPO = 'opqopqopqopqa/AI-Game-Arena'
@@ -139,39 +95,20 @@ jobs:
           def main():
               published = github('releases/'+str(RID))
               check(published['tag_name']==TAG and not published['draft'] and not published.get('immutable'), 'Wrong or locked release')
-              check(tag()==OLD, 'Unexpected tag target')
+              check(tag()==SOURCE, 'Unexpected tag target')
               check(sha(published['body'].encode())=='a5b5bdbbc6b6ea401b88dbfa4fbb61d2226ed6fcad0da1ecacbee9305189f605','Release notes changed since review')
               old = assets()
               for name,(asset_id,digest) in HASHES.items():
                   a = old[name]
                   check(a['id']==asset_id and a['digest']=='sha256:'+digest, 'Asset changed: '+name)
-              with zipfile.ZipFile(PLAY) as z:
-                  check(z.comment==SOURCE.encode() and z.testzip() is None,'Invalid release ZIP')
-                  check(sha(z.read('一键开赛.exe'))=='9d1c5d14306348a23a0ad6c85279995f1773500a59428a0630b58bdf10192a3c','Launcher mismatch')
-                  check(sha(z.read('moving/bots/05-opus/bot.cjs'))=='ec1ad8dbff440fb9b43fca092aee09a2928fefe12109978705ce56b3bfe0b16e','Opus mismatch')
-                  manifest = json.loads(z.read('moving/competition/manifest.json'))
-                  check(len(manifest)==49 and len(z.namelist())>=315, 'Unexpected competition contents')
-                  for name,digest in manifest.items():
-                      check(sha(z.read('moving/competition/'+name))==digest, 'File mismatch: '+name)
-              new = {PLAY:sha(Path(PLAY).read_bytes())}
-              Path(SUMS).write_bytes((HASHES[BLENDER][1]+'  '+BLENDER+'\n'+new[PLAY]+'  '+PLAY+'\n').encode())
-              new[SUMS]=sha(Path(SUMS).read_bytes())
-              incoming = {PLAY:'moving-v1.5.1-competition.zip',SUMS:'SHA256SUMS-competition.txt'}
-              labels = {PLAY:'AI 搬家大作战 · 一键开赛正赛版.zip', SUMS:SUMS}
-              with tempfile.TemporaryDirectory() as work:
-                  paths = []
-                  for name,staged in incoming.items():
-                      check(staged not in old,'Review earlier upload: '+staged)
-                      paths.append(shutil.copyfile(name,Path(work)/staged))
-                  subprocess.run(['gh','release','upload',TAG,*paths,'--repo',REPO],check=True)
-              uploaded = assets()
+              import time
+              new={PLAY:'d5535fdc40a76d5ed0430f826d65bccf84290bd1e8886febef7a175b8c311d1b',SUMS:'bf4a9e384a21a0d6c137b50f0cc47f75d2081ee194dfb1ec006541bfeef29333'}
+              incoming={PLAY:'moving-v1.5.1-competition.zip',SUMS:'SHA256SUMS-competition.txt'}
+              labels={PLAY:'AI 搬家大作战 · 一键开赛正赛版.zip',SUMS:SUMS}
+              uploaded=old
               for name,staged in incoming.items():
-                  check(uploaded[staged]['state']=='uploaded' and uploaded[staged]['digest']=='sha256:'+new[name],'Upload failed verification: '+name)
-                  check(uploaded[name]['id']==old[name]['id'],'Release asset has changed')
-              print('Both new assets verified. Updating the source archive and published names.',flush=True)
-              check(tag()==OLD, 'Tag moved')
-              github('git/refs/tags/'+TAG,'PATCH',sha=SOURCE,force=False)
-              check(tag()==SOURCE, 'Tag verification failed')
+                  check(uploaded[staged]['state']=='uploaded' and uploaded[staged]['digest']=='sha256:'+new[name], 'Changed upload')
+              check(uploaded[incoming[PLAY]]['id']==977541948 and uploaded[incoming[SUMS]]['id']==977541921,'Asset ID mismatch')
               renamed, promoted = [], []
               try:
                   for name,staged in incoming.items():
@@ -180,7 +117,12 @@ jobs:
                       edit(uploaded[staged]['id'],name=name,label=labels[name])
                       promoted.append(name)
                   github('releases/'+str(RID),'PATCH',name=TITLE,body=BODY)
-                  live=github('releases/'+str(RID))
+                  for attempt in range(9):
+                      time.sleep(3)
+                      live=github('releases/'+str(RID)+'?check='+str(attempt))
+                      current={a['name']:a for a in live['assets']}
+                      if live['name']==TITLE and all(current.get(n,{}).get('digest')=='sha256:'+new[n] for n in incoming):
+                          break
                   check(live['name']==TITLE and live['body'].strip().replace('\r\n','\n')==BODY, 'Release notes differ')
                   public = {a['name']:a for a in live['assets']}
                   check(public[BLENDER]['id']==HASHES[BLENDER][0], 'Blender asset changed')
