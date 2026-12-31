@@ -1,0 +1,201 @@
+name: Publish Moving Arena v1.5.1 competition package
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/moving-v151-release.yml]
+permissions:
+  contents: read
+concurrency: moving-v151-release
+jobs:
+  windows:
+    if: github.repository == 'opqopqopqopqa/AI-Game-Arena' && github.event.before == 'e5165b4e2a72715eceb18c8bd66f489b43df0631'
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e5165b4e2a72715eceb18c8bd66f489b43df0631
+          persist-credentials: false
+      - name: Check the one-click launcher and clipboard on a clean Windows runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.Windows.Forms
+          $root = (Get-Location).Path
+          $launcher = Join-Path $root '一键开赛.exe'
+          $env:USERPROFILE = Join-Path $env:RUNNER_TEMP 'OneClick Test'
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0;$env:SystemRoot"
+          if (Get-Command node.exe -ErrorAction SilentlyContinue) { throw 'Unexpected system Node' }
+          $base = Join-Path $env:USERPROFILE 'AI搬家大作战\v1.5.1'
+          $original = [IO.File]::ReadAllText((Join-Path $root 'moving\competition\prompts\05.txt'))
+          $expected = $original.Replace('你的参赛身份是 05 号选手「Opus 5.6」。','你的参赛身份是独立参赛选手。')
+          $process = Start-Process -FilePath $launcher -WindowStyle Hidden -PassThru
+          $copied = $false
+          for ($n=0; $n -lt 80; $n++) {
+              Start-Sleep -Milliseconds 500
+              if ($process.HasExited) { throw 'Launcher closed unexpectedly' }
+              if ([Windows.Forms.Clipboard]::GetText().Trim() -ceq $expected.Trim()) { $copied=$true; break }
+          }
+          if (!$copied) { throw 'Clipboard prompt mismatch' }
+          $room = Join-Path $base ([IO.File]::ReadAllText((Join-Path $base '当前赛场.txt')))
+          if (Test-Path -LiteralPath (Join-Path $room '计时与收卷\本场记录\start.json')) { throw 'Premature clock' }
+          if ((Get-FileHash -LiteralPath (Join-Path $room '选手工作区\bot.cjs')).Hash -ne '8eda21a650147d9992013bef83e2be0d340cbdfdde111badb962cdf7065e04fe') { throw 'Wrong starting program' }
+          if ((Get-FileHash -LiteralPath (Join-Path $room '选手工作区\runtime\node.exe')).Hash -ne '247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a') { throw 'Wrong runtime' }
+          $process.CloseMainWindow() | Out-Null
+          Write-Output 'One-click Windows start passed. Clipboard, initial program, bundled runtime and timer state verified.'
+  release:
+    needs: windows
+    if: github.repository == 'opqopqopqopqa/AI-Game-Arena' && github.event.before == 'e5165b4e2a72715eceb18c8bd66f489b43df0631'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Package the reviewed revision and verify the competition kit
+        run: |
+          git init -q
+          git fetch --depth=1 https://github.com/opqopqopqopqa/AI-Game-Arena.git e5165b4e2a72715eceb18c8bd66f489b43df0631
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD:moving)" = 5bff95224d27ed073abbb61360384c836baf2719
+          node moving/verify.cjs
+          git archive --format=zip --output=moving-v1.5.1-play.zip HEAD
+          cat > 发布说明.md <<'NOTES'
+          ## [下载一键开赛正赛版 ZIP](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/moving-v1.5.1-play.zip)
+
+          **Windows x64 · 无需安装 Node.js，无需输入命令或选择席位。** 完整解压，保留 `一键开赛.exe` 和 `moving` 文件夹。沿用原下载地址，文件名仍为 `moving-v1.5.1-play.zip`。如果以前的包里没有一键开赛程序，请重新下载。
+
+          ## 让自己的 AI 参赛
+
+          1. 双击 **一键开赛.exe**。程序自动准备独立赛场、打开「选手工作区」，把完整开赛提示词复制到剪贴板。
+          2. 在能读写本地文件并执行命令的 AI 编程助手中，只打开刚生成的 **选手工作区**。请勿打开整个仓库，里面有其他选手的解法。
+          3. 在全新对话中按 **Ctrl + V** 粘贴并发送。看到“开赛成功”后确认计时，阅读、编程和调试均计入。第 120 分钟起可以主动交卷，第 150 分钟自动收卷。
+
+          再次打开会回到同一场次，不会重置计时。若剪贴板被覆盖，点「重新复制开赛提示词」。需要新场次时，点「另开一场」。关闭窗口不会暂停已开始的比赛。启动器使用 Windows 自带的 .NET Framework 4.x，请解压到本地 NTFS 磁盘。个人赛场不会自动上传程序或成绩。
+
+          ## 正赛原稿与冠军代码
+
+          一键开赛使用 Opus 当年的 Windows 便携参赛原稿，只把身份行改成“你的参赛身份是独立参赛选手。”原稿中的七位对手、启动命令、思考强度要求和其他文字均保留。练习种子为 2026、2027、2028，开赛规则要求另用一个隐藏种子复测封存程序。节目后来追加九轮，按十轮的平均总收入排名。
+
+          - [冠军 Claude Opus 5.6 的完整交卷代码](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/bots/05-opus/bot.cjs) · [交卷摘要](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/bots/05-opus/submission.json)
+          - [八位选手代码](https://github.com/opqopqopqopqa/AI-Game-Arena/tree/moving-v1.5.1/moving/bots) · [开赛资料与规则原文](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/docs/CHALLENGE.md) · [启动器源码](https://github.com/opqopqopqopqa/AI-Game-Arena/tree/moving-v1.5.1/moving/competition/launcher)
+
+          交卷代码供赛后复盘。新赛场内仍是空动作模板。
+
+          ## 真人试玩和观看 AI 回放
+
+          完整解压后，用桌面版 Chrome 或 Edge 打开 `moving/index.html`。可双人同屏、和 AI 组队，也可以选择八位选手的交卷程序跑一局、保存回放或查看排行榜。浏览器试玩无需安装 Node.js，练习成绩与赛事成绩分开记录。
+
+          [游戏操作与回放说明](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/README.md) · [十轮计分与复核](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/tournament/README.md)
+
+          ## 其他下载
+
+          - [Blender 美术工程包](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/moving-v1.5.1-blender.zip)包含庭院、博物馆和灯塔的六份场景工程，冰场由程序生成。参赛和试玩都无需下载美术工程。
+          - [SHA256SUMS.txt](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/SHA256SUMS.txt) 可用于核对两个压缩包。
+          - 下方 Source code 为同一版本的完整仓库源码。
+          NOTES
+      - name: Verify uploads before replacing the two obsolete files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          """Refresh the existing v1.5.1 release, preserving the published download URLs."""
+          import hashlib, json, shutil, subprocess, tempfile, zipfile
+          from pathlib import Path
+
+          REPO = 'opqopqopqopqa/AI-Game-Arena'
+          TAG = 'moving-v1.5.1'
+          SOURCE = 'e5165b4e2a72715eceb18c8bd66f489b43df0631'
+          OLD = '083ace1fa225df5248d96815f5f857e7af866c2b'
+          RID = 500489693
+          PLAY = 'moving-v1.5.1-play.zip'
+          BLENDER = 'moving-v1.5.1-blender.zip'
+          SUMS = 'SHA256SUMS.txt'
+          TITLE = 'AI 搬家大作战 v1.5.1 · 一键开赛正赛版（含冠军 Opus 源码）'
+          BODY = Path('发布说明.md').read_text(encoding='utf-8-sig').strip()
+          HASHES = {
+              PLAY: (977455131, 'df86e5504a0c855aedad51c9cf5be54bc078da02b95bb9aa798490d4e5435ee2'),
+              BLENDER: (956882288, 'b46b78d0fa572f3cb5d618da2d0fc39c7244f838edf109b35f8a8e8ec8e3edb4'),
+              SUMS: (977455134, '3b7637c6f3454ae16bfe1ef365b96ef6adfa695d2ff0afe6dcc84a1cfb9e1d49'),
+          }
+          def check(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          def github(path, method='GET', **kwargs):
+              cmd = ['gh','api','--method',method,'repos/'+REPO+'/'+path]
+              raw = None
+              if kwargs:
+                  cmd += ['--input','-']
+                  raw = json.dumps(kwargs,ensure_ascii=False).encode()
+              out = subprocess.check_output(cmd,input=raw)
+              return json.loads(out) if out else None
+          def assets():
+              return {a['name']:a for a in github('releases/'+str(RID))['assets']}
+          def edit(i, **fields):
+              return github('releases/assets/'+str(i),'PATCH',**fields)
+          def tag():
+              return github('git/ref/tags/'+TAG)['object']['sha']
+          def main():
+              published = github('releases/'+str(RID))
+              check(published['tag_name']==TAG and not published['draft'] and not published.get('immutable'), 'Wrong or locked release')
+              check(tag()==OLD, 'Unexpected tag target')
+              check(sha(published['body'].encode())=='a5b5bdbbc6b6ea401b88dbfa4fbb61d2226ed6fcad0da1ecacbee9305189f605','Release notes changed since review')
+              old = assets()
+              for name,(asset_id,digest) in HASHES.items():
+                  a = old[name]
+                  check(a['id']==asset_id and a['digest']=='sha256:'+digest, 'Asset changed: '+name)
+              with zipfile.ZipFile(PLAY) as z:
+                  check(z.comment==SOURCE.encode() and z.testzip() is None,'Invalid release ZIP')
+                  check(sha(z.read('一键开赛.exe'))=='9d1c5d14306348a23a0ad6c85279995f1773500a59428a0630b58bdf10192a3c','Launcher mismatch')
+                  check(sha(z.read('moving/bots/05-opus/bot.cjs'))=='ec1ad8dbff440fb9b43fca092aee09a2928fefe12109978705ce56b3bfe0b16e','Opus mismatch')
+                  manifest = json.loads(z.read('moving/competition/manifest.json'))
+                  check(len(manifest)==49 and len(z.namelist())>=315, 'Unexpected competition contents')
+                  for name,digest in manifest.items():
+                      check(sha(z.read('moving/competition/'+name))==digest, 'File mismatch: '+name)
+              new = {PLAY:sha(Path(PLAY).read_bytes())}
+              Path(SUMS).write_bytes((HASHES[BLENDER][1]+'  '+BLENDER+'\n'+new[PLAY]+'  '+PLAY+'\n').encode())
+              new[SUMS]=sha(Path(SUMS).read_bytes())
+              incoming = {PLAY:'moving-v1.5.1-competition.zip',SUMS:'SHA256SUMS-competition.txt'}
+              labels = {PLAY:'AI 搬家大作战 · 一键开赛正赛版.zip', SUMS:SUMS}
+              with tempfile.TemporaryDirectory() as work:
+                  paths = []
+                  for name,staged in incoming.items():
+                      check(staged not in old,'Review earlier upload: '+staged)
+                      paths.append(shutil.copyfile(name,Path(work)/staged))
+                  subprocess.run(['gh','release','upload',TAG,*paths,'--repo',REPO],check=True)
+              uploaded = assets()
+              for name,staged in incoming.items():
+                  check(uploaded[staged]['state']=='uploaded' and uploaded[staged]['digest']=='sha256:'+new[name],'Upload failed verification: '+name)
+                  check(uploaded[name]['id']==old[name]['id'],'Release asset has changed')
+              print('Both new assets verified. Updating the source archive and published names.',flush=True)
+              check(tag()==OLD, 'Tag moved')
+              github('git/refs/tags/'+TAG,'PATCH',sha=SOURCE,force=False)
+              check(tag()==SOURCE, 'Tag verification failed')
+              renamed, promoted = [], []
+              try:
+                  for name,staged in incoming.items():
+                      edit(old[name]['id'],name='previous-'+name,label='旧版暂存')
+                      renamed.append(name)
+                      edit(uploaded[staged]['id'],name=name,label=labels[name])
+                      promoted.append(name)
+                  github('releases/'+str(RID),'PATCH',name=TITLE,body=BODY)
+                  live=github('releases/'+str(RID))
+                  check(live['name']==TITLE and live['body'].strip().replace('\r\n','\n')==BODY, 'Release notes differ')
+                  public = {a['name']:a for a in live['assets']}
+                  check(public[BLENDER]['id']==HASHES[BLENDER][0], 'Blender asset changed')
+                  for name,staged in incoming.items():
+                      check(public[name]['digest']=='sha256:'+new[name] and public[name]['browser_download_url']==old[name]['browser_download_url'],'URL or content mismatch')
+                      check(public['previous-'+name]['id']==old[name]['id'],'Old asset ID mismatch')
+              except Exception:
+                  for name in reversed(promoted):
+                      edit(uploaded[incoming[name]]['id'],name=incoming[name])
+                  for name in reversed(renamed):
+                      edit(old[name]['id'],name=name,label=old[name].get('label') or '')
+                  raise
+              for name in (PLAY,SUMS):
+                  github('releases/assets/'+str(HASHES[name][0]),'DELETE')
+              print('Published and verified',SOURCE, new[PLAY],flush=True)
+
+          if __name__=='__main__':
+              main()
