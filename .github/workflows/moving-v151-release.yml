@@ -1,0 +1,156 @@
+name: Publish Moving Arena v1.5.1 competition package
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/moving-v151-release.yml]
+permissions:
+  contents: read
+concurrency: moving-v151-release
+jobs:
+  release:
+    if: github.repository == 'opqopqopqopqa/AI-Game-Arena' && github.event.before == '083ace1fa225df5248d96815f5f857e7af866c2b'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Package the reviewed revision and verify the competition kit
+        run: |
+          git init -q
+          git fetch --depth=1 https://github.com/opqopqopqopqa/AI-Game-Arena.git 083ace1fa225df5248d96815f5f857e7af866c2b
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD:moving)" = af02cd2fcc6a68a62710ded6551c944c2851c63d
+          node moving/verify.cjs
+          git archive --format=zip --output=moving-v1.5.1-play.zip HEAD moving
+          cat > 发布说明.md <<'NOTES'
+          ## [下载《AI 搬家大作战》正赛版 ZIP](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/moving-v1.5.1-play.zip)
+
+          **正赛、试玩和回放都在这一个包里。** 为了让以前分享的链接继续有效，文件名沿用 `moving-v1.5.1-play.zip`。如果你以前下载的包里没有 `moving/competition/` 目录，请重新下载并解压到新目录。
+
+          ## 复现 AI 编程正赛
+
+          1. 主办方在 Windows 上完整解压，使用本地 NTFS 目录、.NET Framework 4.x 和 Node.js 22.13 或以上。原比赛使用 Node.js 22.23.5。
+          2. 在 `moving` 文件夹打开 PowerShell，执行 `node competition/create-room.cjs 01`。把末尾的席位号换成 `01` 至 `08`，为每个席位单独建场。建场时还没有开始计时。
+          3. 只给选手打开生成的「选手工作区」，在全新会话中发送同一场次的「开赛提示词.txt」全文。仓库里有其他选手的解法和成绩，请勿把整个仓库交给选手。
+          4. 首次启动即开始计时，阅读、编程和模拟均计入。第 120 分钟开放主动交卷，第 150 分钟自动收卷。一份 `bot.cjs` 同时控制两名员工，通用四关。
+
+          [八份开赛提示词与建场步骤](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/docs/CHALLENGE.md) · [参赛须知原文](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/competition/template/选手工作区/参赛须知.md) · [本场任务原文](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/competition/template/选手工作区/本场任务.md)
+
+          练习种子为 2026、2027、2028。开赛规则写明另用一个隐藏种子复测封存程序。节目后来追加九轮，按十轮四关总收入的平均值排名。包内保留原始开赛措辞和十轮成绩，不含当时的隐藏种子。
+
+          ## 真人试玩和观看 AI 回放
+
+          完整解压后，用桌面版 Chrome 或 Edge 打开 `moving/index.html`。可双人同屏、和 AI 组队，也可以选择八位选手的交卷程序跑一局、保存回放或查看排行榜。浏览器试玩无需安装 Node.js，练习成绩与赛事成绩分开记录。
+
+          [游戏操作与回放说明](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/README.md) · [十轮计分与复核](https://github.com/opqopqopqopqa/AI-Game-Arena/blob/moving-v1.5.1/moving/tournament/README.md)
+
+          ## 其他下载
+
+          - [Blender 美术工程包](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/moving-v1.5.1-blender.zip)包含庭院、博物馆和灯塔的六份场景工程，冰场由程序生成。参赛和试玩都无需下载美术工程。
+          - [SHA256SUMS.txt](https://github.com/opqopqopqopqa/AI-Game-Arena/releases/download/moving-v1.5.1/SHA256SUMS.txt) 可用于核对两个压缩包。
+          - 下方 Source code 为同一版本的完整仓库源码。
+          NOTES
+      - name: Verify uploads before replacing the two obsolete files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          """Refresh the existing v1.5.1 release, preserving the published download URLs."""
+          import hashlib, json, shutil, subprocess, tempfile, zipfile
+          from pathlib import Path
+
+          REPO = 'opqopqopqopqa/AI-Game-Arena'
+          TAG = 'moving-v1.5.1'
+          SOURCE = '083ace1fa225df5248d96815f5f857e7af866c2b'
+          OLD = '926bd15bf41f8ef510b6fcb93c1a8e36af749676'
+          RID = 500489693
+          PLAY = 'moving-v1.5.1-play.zip'
+          BLENDER = 'moving-v1.5.1-blender.zip'
+          SUMS = 'SHA256SUMS.txt'
+          TITLE = 'AI 搬家大作战 v1.5.1 · 正赛版（八席位计时与自动收卷）'
+          BODY = Path('发布说明.md').read_text(encoding='utf-8-sig').strip()
+          HASHES = {
+              PLAY: (956881511, '212c38ebcd50042f45b6a551b4b8cfe5cec839ea87a5b16f6ca8067d7799f77d'),
+              BLENDER: (956882288, 'b46b78d0fa572f3cb5d618da2d0fc39c7244f838edf109b35f8a8e8ec8e3edb4'),
+              SUMS: (956883319, 'e6568fe7f7327a5b8f076897a7e10724b0636fc49ddf3e92238bd857fc87a21b'),
+          }
+          def check(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          def github(path, method='GET', **kwargs):
+              cmd = ['gh','api','--method',method,'repos/'+REPO+'/'+path]
+              raw = None
+              if kwargs:
+                  cmd += ['--input','-']
+                  raw = json.dumps(kwargs,ensure_ascii=False).encode()
+              out = subprocess.check_output(cmd,input=raw)
+              return json.loads(out) if out else None
+          def assets():
+              return {a['name']:a for a in github('releases/'+str(RID))['assets']}
+          def edit(i, **fields):
+              return github('releases/assets/'+str(i),'PATCH',**fields)
+          def tag():
+              return github('git/ref/tags/'+TAG)['object']['sha']
+          def main():
+              published = github('releases/'+str(RID))
+              check(published['tag_name']==TAG and not published['draft'] and not published.get('immutable'), 'Wrong or locked release')
+              check(tag()==OLD, 'Unexpected tag target')
+              check(sha(published['body'].encode())=='4689bb8ada251fe489ddde4ef26de32b6c38260d06aa40b4e4bf84e72ed1e5dd','Release notes changed since review')
+              old = assets()
+              for name,(asset_id,digest) in HASHES.items():
+                  a = old[name]
+                  check(a['id']==asset_id and a['digest']=='sha256:'+digest, 'Asset changed: '+name)
+              with zipfile.ZipFile(PLAY) as z:
+                  check(z.comment==SOURCE.encode() and z.testzip() is None,'Invalid release ZIP')
+                  manifest = json.loads(z.read('moving/competition/manifest.json'))
+                  check(len(manifest)==49 and len(z.namelist())>=315, 'Unexpected competition contents')
+                  for name,digest in manifest.items():
+                      check(sha(z.read('moving/competition/'+name))==digest, 'File mismatch: '+name)
+              new = {PLAY:sha(Path(PLAY).read_bytes())}
+              Path(SUMS).write_bytes((HASHES[BLENDER][1]+'  '+BLENDER+'\n'+new[PLAY]+'  '+PLAY+'\n').encode())
+              new[SUMS]=sha(Path(SUMS).read_bytes())
+              incoming = {PLAY:'moving-v1.5.1-competition.zip',SUMS:'SHA256SUMS-competition.txt'}
+              labels = {PLAY:'AI 搬家大作战 · 正赛版.zip', SUMS:SUMS}
+              with tempfile.TemporaryDirectory() as work:
+                  paths = []
+                  for name,staged in incoming.items():
+                      check(staged not in old,'Review earlier upload: '+staged)
+                      paths.append(shutil.copyfile(name,Path(work)/staged))
+                  subprocess.run(['gh','release','upload',TAG,*paths,'--repo',REPO],check=True)
+              uploaded = assets()
+              for name,staged in incoming.items():
+                  check(uploaded[staged]['state']=='uploaded' and uploaded[staged]['digest']=='sha256:'+new[name],'Upload failed verification: '+name)
+                  check(uploaded[name]['id']==old[name]['id'],'Release asset has changed')
+              print('Both new assets verified. Updating the source archive and published names.',flush=True)
+              check(tag()==OLD, 'Tag moved')
+              github('git/refs/tags/'+TAG,'PATCH',sha=SOURCE,force=False)
+              check(tag()==SOURCE, 'Tag verification failed')
+              renamed, promoted = [], []
+              try:
+                  for name,staged in incoming.items():
+                      edit(old[name]['id'],name='previous-'+name,label='旧版暂存')
+                      renamed.append(name)
+                      edit(uploaded[staged]['id'],name=name,label=labels[name])
+                      promoted.append(name)
+                  github('releases/'+str(RID),'PATCH',name=TITLE,body=BODY)
+                  live=github('releases/'+str(RID))
+                  check(live['name']==TITLE and live['body'].strip().replace('\r\n','\n')==BODY, 'Release notes differ')
+                  public = {a['name']:a for a in live['assets']}
+                  check(public[BLENDER]['id']==HASHES[BLENDER][0], 'Blender asset changed')
+                  for name,staged in incoming.items():
+                      check(public[name]['digest']=='sha256:'+new[name] and public[name]['browser_download_url']==old[name]['browser_download_url'],'URL or content mismatch')
+                      check(public['previous-'+name]['id']==old[name]['id'],'Old asset ID mismatch')
+              except Exception:
+                  for name in reversed(promoted):
+                      edit(uploaded[incoming[name]]['id'],name=incoming[name])
+                  for name in reversed(renamed):
+                      edit(old[name]['id'],name=name,label=old[name].get('label') or '')
+                  raise
+              for name in (PLAY,SUMS):
+                  github('releases/assets/'+str(HASHES[name][0]),'DELETE')
+              print('Published and verified',SOURCE, new[PLAY],flush=True)
+
+          if __name__=='__main__':
+              main()
